@@ -8,11 +8,11 @@ penalty (grpo_token_loss, the old hook C), optimizer stepping (old hook D,
 when you pass an optimizer), curriculum, logging stats incl. axis_mean for the
 reward-hacking audit.
 
-What you still wire (model-specific), all on YuEGenerator:
-  hook 1/2   loading + generation (returns token_ids, token_logprobs)
-  hook A     score_tokens(song, model, with_grad) -> per-token log-probs.
-             Called on the policy (with grads) and on a frozen reference
-             model (no grads) -> covers the old hooks A and B.
+The model side is YuEGenerator (yue_inprocess.py): generation with token
+ids + log-probs, score_tokens (hook A), and grpo_backward, which the trainer
+uses when present (back-propagates one section at a time). With LoRA, pass
+ref_model="reference": the reference policy is the same model with the
+adapters switched off.
 
 Fixes in v0.2: train_step returns axis_mean (+ penalties, fallback rate,
 how many groups had zero advantage); curriculum entries take metric overrides
@@ -28,6 +28,8 @@ that contain a repeat (ABA, ABAB).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from collections import defaultdict
+
 import numpy as np
 
 from .generators import MusicGenerator, GeneratedSong
@@ -42,6 +44,10 @@ class GRPOConfig:
     grad_accum_prompts: int = 4
     max_steps: int = 1000
     clip_ratio: float = 0.2
+    max_grad_norm: float = 1.0        # gradient clipping before each optimizer step
+    # gradient steps per batch of rollouts. 1 = on-policy (the clip never acts);
+    # 2-4 reuse the expensive songs, and the clip keeps later steps close.
+    ppo_epochs: int = 1
     # (step_threshold, reward axis_weights, metric overrides dict). In order.
     # A float in the 3rd slot is treated as tau (legacy absolute mode).
     curriculum: list = field(default_factory=lambda: [
@@ -60,6 +66,25 @@ class PromptSpec:
 
 # ---- the loss (framework-agnostic: torch tensors or numpy arrays) -------
 
+def grpo_token_terms(cur_logp, old_logp, ref_logp, advantage: float,
+                     clip_ratio: float = 0.2, kl_coeff: float = 0.05):
+    """Per-token GRPO loss terms  -min(r*A, clip(r)*A) + kl_coeff * KL_k3."""
+    try:
+        import torch
+        is_torch = isinstance(cur_logp, torch.Tensor)
+    except ImportError:
+        is_torch = False
+    xp = torch if is_torch else np
+    old = old_logp.detach() if is_torch else np.asarray(old_logp, float)
+    ref = ref_logp.detach() if is_torch else np.asarray(ref_logp, float)
+    cur = cur_logp if is_torch else np.asarray(cur_logp, float)
+    ratio = xp.exp(cur - old)
+    clipped = (xp.clamp if is_torch else np.clip)(ratio, 1 - clip_ratio, 1 + clip_ratio)
+    pg = -xp.minimum(ratio * advantage, clipped * advantage)
+    d = ref - cur
+    return pg + kl_coeff * (xp.exp(d) - d - 1)
+
+
 def grpo_token_loss(cur_logp, old_logp, ref_logp, advantage: float,
                     clip_ratio: float = 0.2, kl_coeff: float = 0.05, mask=None):
     """Clipped GRPO objective for ONE sampled song.
@@ -71,22 +96,8 @@ def grpo_token_loss(cur_logp, old_logp, ref_logp, advantage: float,
     Returns the mean per-token loss  -min(r*A, clip(r)*A) + kl_coeff * KL,
     with the k3 KL estimator  exp(ref-cur) - (ref-cur) - 1  (>= 0).
     """
-    try:
-        import torch
-        is_torch = isinstance(cur_logp, torch.Tensor)
-    except ImportError:
-        is_torch = False
-    xp = torch if is_torch else np
-    old = old_logp.detach() if is_torch else np.asarray(old_logp, float)
-    ref = ref_logp.detach() if is_torch else np.asarray(ref_logp, float)
-    cur = cur_logp if is_torch else np.asarray(cur_logp, float)
-
-    ratio = xp.exp(cur - old)
-    clipped = (xp.clamp if is_torch else np.clip)(ratio, 1 - clip_ratio, 1 + clip_ratio)
-    pg = -xp.minimum(ratio * advantage, clipped * advantage)
-    d = ref - cur
-    kl = xp.exp(d) - d - 1
-    tok = pg + kl_coeff * kl
+    tok = grpo_token_terms(cur_logp, old_logp, ref_logp, advantage, clip_ratio, kl_coeff)
+    is_torch = hasattr(tok, "detach")
     if mask is not None:
         m = mask.float() if is_torch else np.asarray(mask, float)
         return (tok * m).sum() / (m.sum() + 1e-8)
@@ -149,6 +160,11 @@ class GRPOTrainer:
                                "RL-capable generator (YuEGenerator, hook 2), not the CLI")
         if advantage == 0.0:
             return None
+        if hasattr(self.policy, "grpo_backward"):
+            # one section at a time: same gradient, far less memory
+            return self.policy.grpo_backward(
+                song, float(advantage), self.cfg.clip_ratio, self.cfg.kl_coeff,
+                scale=1.0 / self.cfg.grad_accum_prompts, ref_model=self.ref_model)
         cur = self.policy.score_tokens(song, model=None, with_grad=True)       # hook A
         ref = self.policy.score_tokens(song, model=self.ref_model, with_grad=False) \
             if self.ref_model is not None else song.token_logprobs
@@ -164,24 +180,41 @@ class GRPOTrainer:
         batch = self._rng.choice(len(self.prompts), size=n,
                                  replace=len(self.prompts) < n)
         rmean, rmax, axes, pens, fallbacks, losses = [], [], [], [], [], []
+        kls, logps, rewards_all = [], [], []
+        by_form, updates = defaultdict(list), []
         zero_adv_groups = 0
         for pidx in batch:
             songs, rewards = self.rollout_group(self.prompts[int(pidx)])
+            by_form[self.prompts[int(pidx)].target_form].extend(float(x) for x in rewards)
             adv = self.group_advantages(rewards)
             zero_adv_groups += int(np.all(adv == 0))
             rmean.append(float(rewards.mean()))
             rmax.append(float(rewards.max()))
+            rewards_all.append(np.asarray(rewards, float))
             for song, a in zip(songs, adv):
                 out = song.meta["reward_out"]
                 axes.append(out.axes)
                 pens.append(out.penalties)
                 fallbacks.append(bool(out.meta.get("segmentation_fallback")))
+                if hasattr(self.policy, "kl_to_reference"):
+                    kls.append(self.policy.kl_to_reference(song))
+                if song.token_logprobs is not None:
+                    logps.append(float(np.mean(np.asarray(
+                        song.token_logprobs.detach().float().cpu() if hasattr(
+                            song.token_logprobs, "detach") else song.token_logprobs))))
+                updates.append((song, a))
                 l = self._update_on_song(song, a)
                 if l is not None:
                     losses.append(l)
-        if self.optimizer is not None:                                        # hook D
-            self.optimizer.step()
-            self.optimizer.zero_grad()
+        grad_norm = self._optimizer_step()
+        clip_fracs = []
+        for _ in range(1, max(1, self.cfg.ppo_epochs)):         # reuse the same rollouts
+            for song, a in updates:
+                self._update_on_song(song, a)
+                st = getattr(self.policy, "last_backward_stats", None)
+                if st and a != 0.0:
+                    clip_fracs.append(st.get("clip_frac", 0.0))
+            self._optimizer_step()
         return {
             "step": step,
             "reward_mean": float(np.mean(rmean)),
@@ -191,7 +224,30 @@ class GRPOTrainer:
             "segmentation_fallback_rate": float(np.mean(fallbacks)),
             "zero_advantage_groups": zero_adv_groups,
             "loss_mean": float(np.mean(losses)) if losses else None,
+            # drift from base YuE at sampling time (k3 KL per token); a jump
+            # means the learning rate is too high
+            "kl_ref_mean": float(np.mean(kls)) if kls else None,
+            # mean log-prob of sampled tokens; creeping toward 0 = less diverse sampling
+            "sample_logp_mean": float(np.mean(logps)) if logps else None,
+            # spread of rewards inside each group (what GRPO learns from)
+            "reward_std_within": float(np.mean([r.std() for r in rewards_all])),
+            "grad_norm": grad_norm,
+            # mean reward per form in this step (the step mean mixes easy and hard forms)
+            "reward_by_form": {k: float(np.mean(v)) for k, v in by_form.items()},
+            # share of tokens at the clip limit in the extra epochs (ppo_epochs > 1)
+            "clip_frac": float(np.mean(clip_fracs)) if clip_fracs else None,
         }
+
+    def _optimizer_step(self):
+        grad_norm = None
+        if self.optimizer is not None:                                        # hook D
+            if self.cfg.max_grad_norm:
+                import torch
+                params = [p for g in self.optimizer.param_groups for p in g["params"]]
+                grad_norm = float(torch.nn.utils.clip_grad_norm_(params, self.cfg.max_grad_norm))
+            self.optimizer.step()
+            self.optimizer.zero_grad()
+        return grad_norm
 
     def train(self):
         return [self.train_step(s) for s in range(self.cfg.max_steps)]

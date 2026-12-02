@@ -3,7 +3,7 @@
 `MusicGenerator.generate(target_form, lyrics, ...)` returns a GeneratedSong: the
 audio plus, for RL-capable backends, the sampled token ids and log-probs.
 
-  * YuEGenerator          -- in-process YuE (needed for RL). Hooks 1-2 + A to wire.
+  * YuEGenerator          -- in-process YuE for RL (yue_inprocess.py).
   * CommandLineGenerator  -- shells out to YuE's infer.py (evaluation corpus only).
 
 Fixes in v0.2
@@ -24,6 +24,13 @@ Fixes in v0.2
    YuE's infer.py expects; each call writes into its own fresh sub-folder (no
    picking up a stale file); finds wav/mp3/flac recursively, preferring a
    "mix" file; returns mono audio; passes {seed}.
+
+v0.8: section starts. YuE generates one lyric section at a time, so where each
+section starts is known. With infer.py patched (scripts/patch_yue_infer.py) the
+CLI generator reads them into meta["section_starts_s"], and the reward scores
+each section where the model was asked to put it (no segmentation).
+Tag names must be single words (YuE's split_lyrics only matches [word] tags):
+"prechorus", not "pre-chorus".
 """
 
 from __future__ import annotations
@@ -126,65 +133,6 @@ def build_structured_lyrics(target_form: str, lyrics, role_order=None) -> str:
     return "\n\n".join(f"[{t}]\n{x}" for t, x in zip(tags, texts))
 
 
-# ---- YuE wrapper ---------------------------------------------------------
-
-class YuEGenerator(MusicGenerator):
-    """In-process YuE (multimodal-art-projection/YuE). Needed for RL because
-    on-policy training must sample through the same model it updates.
-
-    Hooks to wire, following your cloned infer.py:
-      hook 1  load stage-1, stage-2 and the codec       (_lazy_load)
-      hook 2  two-stage generation, returning audio +    (generate)
-              stage-1 token ids and per-token log-probs
-      hook A  score_tokens(): log-probs of given token ids under a model, with
-              or without gradients. The RL loop calls it on the policy (with
-              grads) and on a frozen reference copy (without) -- that covers
-              the old hooks A and B.
-    RL updates stage 1 only. Stage-2 / codec sampling still adds randomness to
-    the reward; fix their seeds per rollout to reduce reward noise.
-    Pass n_segments = len(target_form) (YuE's run_n_segments) when generating.
-    """
-
-    def __init__(self, yue_repo_path: str, stage1_model: str, stage2_model: str,
-                 device: str = "cuda", max_new_tokens: int = 3000):
-        import sys
-        sys.path.insert(0, yue_repo_path)
-        import torch
-        self.torch = torch
-        self.device = device
-        self.max_new_tokens = max_new_tokens
-        self.stage1_model_path = stage1_model
-        self.stage2_model_path = stage2_model
-        self._loaded = False
-
-    def _lazy_load(self):
-        if self._loaded:
-            return
-        raise NotImplementedError(
-            "hook 1: load YuE stage-1/stage-2 models and codec here, following "
-            "your cloned infer.py")
-
-    def generate(self, target_form: str, lyrics, genre: str = "",
-                 seed: int | None = None) -> GeneratedSong:
-        self._lazy_load()
-        if seed is not None:
-            self.torch.manual_seed(seed)
-        prompt = self._format_prompt(target_form, lyrics, genre)  # noqa: F841
-        raise NotImplementedError(
-            "hook 2: run YuE two-stage generation with run_n_segments = "
-            "len(target_form); return GeneratedSong(audio, sr, target_form, "
-            "token_ids, token_logprobs) from the stage-1 sampler")
-
-    def score_tokens(self, song: GeneratedSong, model=None, with_grad: bool = True):
-        """hook A: per-token log-probs of song.token_ids under `model` (default:
-        the policy's stage 1), conditioned on the same prompt. Return a 1-D
-        torch tensor; keep the graph when with_grad=True."""
-        raise NotImplementedError("hook A: teacher-forced log-probs of song.token_ids")
-
-    def _format_prompt(self, target_form: str, lyrics, genre: str) -> str:
-        return f"{genre}\n\n{build_structured_lyrics(target_form, lyrics)}".strip()
-
-
 # ---- CLI fallback (evaluation only) -------------------------------------
 
 class CommandLineGenerator(MusicGenerator):
@@ -251,7 +199,32 @@ class CommandLineGenerator(MusicGenerator):
         mixes = [p for p in found if "mix" in os.path.basename(p).lower()]
         path = max(mixes or found, key=os.path.getmtime)
         audio, sr = self._read(path)
+        meta = {"audio_path": path, "run_dir": run_dir,
+                "seed": seed, "lyrics": structured, "genre": genre}
+        meta.update(section_meta(run_dir, len(target_form)))
         return GeneratedSong(audio=_to_mono(audio), sample_rate=int(sr),
-                             target_form=target_form,
-                             meta={"audio_path": path, "run_dir": run_dir,
-                                   "seed": seed, "lyrics": structured, "genre": genre})
+                             target_form=target_form, meta=meta)
+
+
+def section_meta(run_dir: str, n_form: int) -> dict:
+    """Section starts from the segments.json the patched infer.py writes
+    (scripts/patch_yue_infer.py). Empty dict if infer.py is not patched."""
+    from .yue_sections import read_segments_json
+    seg = read_segments_json(run_dir)
+    if seg is None:
+        warnings.warn("no segments.json in the YuE output -- run "
+                      "scripts/patch_yue_infer.py so the reward can use the known "
+                      "section starts instead of guessing cuts")
+        return {}
+    if len(seg["segment_frames"]) != n_form:
+        warnings.warn(f"YuE generated {len(seg['segment_frames'])} sections but the form "
+                      f"has {n_form}: the last lyric section is probably dropped -- "
+                      "patch infer.py with --fix_last_section")
+    return {"segment_frames": seg["segment_frames"],
+            "section_starts_s": seg["section_starts_s"],
+            "generated_duration_s": seg["duration_s"]}
+
+
+# In-process YuE for RL (hooks 1, 2, A) lives in yue_inprocess.py; imported
+# here so `from formadherence.integration.generators import YuEGenerator` works.
+from .yue_inprocess import YuEGenerator  # noqa: E402,F401

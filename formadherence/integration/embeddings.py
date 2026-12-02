@@ -90,8 +90,23 @@ class ClapExtractor(EmbeddingExtractor):
 
     def _embed(self, chunks, sample_rate):
         torch = self.torch
-        inputs = self.processor(audio=chunks if len(chunks) > 1 else chunks[0],
-                                sampling_rate=sample_rate, return_tensors="pt")
+        x = chunks if len(chunks) > 1 else chunks[0]
+        # The keyword is `audio` in newer transformers and `audios` in older
+        # ones; an unknown keyword is silently ignored, so the processor then
+        # complains that it got neither text nor audio. Try both, remember
+        # the one that works.
+        names = [self._audio_kw] if getattr(self, "_audio_kw", None) else ["audio", "audios"]
+        err = None
+        for kw in names:
+            try:
+                inputs = self.processor(**{kw: x}, sampling_rate=sample_rate,
+                                        return_tensors="pt")
+                self._audio_kw = kw
+                break
+            except (ValueError, TypeError) as e:
+                err = e
+        else:
+            raise err
         inputs = {k: v.to(self.device) for k, v in inputs.items()}
         e = self.model.get_audio_features(**inputs)
         if not isinstance(e, torch.Tensor):

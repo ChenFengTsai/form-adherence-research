@@ -1,17 +1,21 @@
 [
-  {
-    "target_form": "AB",
-    "genre": "inspiring female uplifting pop airy vocal electronic bright vocal",
-    "lyrics": "we walk the quiet streets at night\nchasing every distant light"
-  },
-  {
-    "target_form": "ABA",
-    "genre": "acoustic warm male mellow folk guitar intimate vocal",
-    "lyrics": "morning comes and finds me here\nsteady breathing, nothing to fear"
-  },
-  {
-    "target_form": "ABAB",
-    "genre": "energetic synth pop female bright danceable",
-    "lyrics": "count it down and start again\nlouder now, we hit the ten"
-  }
+  {"target_form": "AB",
+   "genre": "pop upbeat female bright vocal synthesizer",
+   "lyrics": {
+     "A": "Morning light is spilling through the blinds\nCoffee cooling while I read your signs\nEvery street I walk still knows your name\nEvery corner whispers just the same",
+     "B": "So turn it up, let the city hear\nWe were louder than the fear\nHold the moment, don't let go\nWe are fireworks in slow motion glow"}},
+
+  {"target_form": "ABA",
+   "genre": "folk acoustic male warm vocal guitar",
+   "lyrics": {
+     "A": ["Rain came early to the valley floor\nMother's lantern hanging by the door\nI packed a bag with all I couldn't say\nAnd took the river road away",
+           "Years went quiet like the winter snow\nLetters stacked where only dust would go\nNow the valley calls me back again\nI follow the river home through rain"],
+     "B": "Oh the water knows the way\nCarry me to yesterday\nEvery stone along the shore\nRemembers who I was before"}},
+
+  {"target_form": "ABAB",
+   "genre": "rock energetic male powerful vocal electric guitar drums",
+   "lyrics": {
+     "A": ["Engines roaring on the edge of town\nNeon signs are burning upside down\nWe got nothing but the open road\nAnd a heart too wild to be controlled",
+           "Midnight highway and the tank is low\nStill we're chasing what we'll never know\nEvery mile a promise that we keep\nNo one's turning back, no one's going to sleep"],
+     "B": "Run, run, into the night\nWe were born to burn this bright\nRun, run, never look behind\nLeave the broken world behind"}}
 ]

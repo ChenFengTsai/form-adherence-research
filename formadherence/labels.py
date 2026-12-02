@@ -167,3 +167,21 @@ def annotation_to_manifest_fields(starts, end_time, raw_labels, n_frames,
         "labels_raw": [raw_labels[k] for k, _ in kept],
         "variants": [v for _, v, _ in toks],
     }
+
+
+def collapse_runs(letters, boundaries=None):
+    """Merge runs of identical adjacent letters (ABBA -> ABA, so a double chorus
+    is one chorus section) and drop the boundaries inside each run.
+
+    Back-to-back sections with the same letter are, by design, hard to tell
+    apart by sound; collapsing them means the metric no longer needs the cut
+    between them (and no longer checks how many times they repeat).
+    Returns (letters, boundaries) -- boundaries is None if none were given."""
+    letters = list(letters)
+    out, keep = [], []
+    for i, lab in enumerate(letters):
+        if i == 0 or lab != letters[i - 1]:
+            out.append(lab)
+            if i > 0 and boundaries is not None:
+                keep.append(boundaries[i - 1])
+    return out, (keep if boundaries is not None else None)

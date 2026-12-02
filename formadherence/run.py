@@ -92,14 +92,12 @@ class RunConfig:
         reward = None
         if d.get("reward") is not None:
             rd = d["reward"]
-            reward = RewardConfig(
-                metric=metric,
-                axis_weights=tuple(rd["axis_weights"]),
-                silence_penalty=rd["silence_penalty"],
-                noise_penalty=rd["noise_penalty"],
-                gate_variation_by_noise=rd["gate_variation_by_noise"],
-                combine=rd["combine"],
-            )
+            from dataclasses import fields
+            known = {f.name for f in fields(RewardConfig)} - {"metric"}
+            kw = {k: v for k, v in rd.items() if k in known}   # every saved setting, old files too
+            if "axis_weights" in kw:
+                kw["axis_weights"] = tuple(kw["axis_weights"])
+            reward = RewardConfig(metric=metric, **kw)
         return cls(mode=d["mode"], metric=metric, evaluation=evaluation,
                    reward=reward)
 

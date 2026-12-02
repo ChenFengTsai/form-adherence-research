@@ -30,6 +30,7 @@ from ..config import FormAdherenceConfig
 from ..metric import score_form_adherence, FormAdherenceResult
 from .embeddings import EmbeddingExtractor, _to_mono
 from .generators import GeneratedSong
+from .yue_sections import starts_to_boundaries
 
 
 @dataclass
@@ -62,6 +63,12 @@ class RewardConfig:
     # ordering among weak songs. subtractive (old): shaped - sum(coeff *
     # penalty), clipped at 0 -> weak, slightly penalized songs all tie at 0.
     penalty_mode: str = "multiplicative"
+    # Score each section where the generator was ASKED to put it. YuE
+    # generates one lyric section at a time, so the section start times are
+    # known exactly (song.meta["section_starts_s"]; see yue_sections.py) and no
+    # segmentation is needed. Falls back to discovered cuts when the starts are
+    # missing or their count does not match the target form.
+    use_generator_boundaries: bool = True
 
 
 class FormAdherenceReward:
@@ -75,8 +82,9 @@ class FormAdherenceReward:
 
     def score_embeddings(self, emb: np.ndarray, song: GeneratedSong) -> RewardOutput:
         """Reward from precomputed embeddings (also handy for testing)."""
+        boundaries, b_meta = self._generator_boundaries(emb, song)
         # audio -> Axis 3 on note changes (noise/EQ can't fake variation)
-        result = score_form_adherence(emb, song.target_form, boundaries=None,
+        result = score_form_adherence(emb, song.target_form, boundaries=boundaries,
                                       config=self.cfg.metric, audio=song.audio,
                                       sample_rate=song.sample_rate)
         if self.cfg.use_raw_axes and result.raw_axes is not None:
@@ -115,7 +123,30 @@ class FormAdherenceReward:
             form_result=result,
             meta={"n_segments": len(result.segments), "shaped": shaped,
                   "segmentation_fallback": result.segmentation_fallback,
-                  "auc": result.auc, "contrast": result.contrast})
+                  "auc": result.auc, "contrast": result.contrast, **b_meta})
+
+    def _generator_boundaries(self, emb, song: GeneratedSong):
+        """Interior boundary frames from the generator's section starts, or
+        None (-> the metric discovers cuts). Returns (boundaries, meta)."""
+        starts = song.meta.get("section_starts_s") if song.meta else None
+        if not self.cfg.use_generator_boundaries:
+            return None, {"boundaries_source": "discovered"}
+        if not starts:
+            return None, {"boundaries_source": "discovered (no section starts)"}
+        n_form = len(song.target_form)
+        if len(starts) != n_form:
+            return None, {"boundaries_source":
+                          f"discovered (generator made {len(starts)} sections, form has {n_form})"}
+        fr = getattr(self.extractor, "frame_rate", 0) or self.cfg.metric.frame_rate
+        b = starts_to_boundaries(starts, fr, len(emb))
+        if len(b) != n_form - 1:
+            return None, {"boundaries_source": "discovered (sections shorter than one frame)"}
+        meta = {"boundaries_source": "generator"}
+        gen_dur = song.meta.get("generated_duration_s")
+        if gen_dur:
+            meta["boundary_duration_gap_s"] = float(len(_to_mono(song.audio)) / song.sample_rate
+                                                    - gen_dur)
+        return b, meta
 
     def set_phase(self, axis_weights: tuple[float, float, float] | None = None,
                   tau: float | None = None, **metric_overrides) -> None:

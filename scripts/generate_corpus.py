@@ -69,7 +69,9 @@ def main():
             corpus.append({"audio": os.path.abspath(song.meta["audio_path"]),
                            "target_form": p["target_form"], "genre": p.get("genre", ""),
                            "seed": seed, "prompt_index": pi, "model": args.model_name,
-                           "lyrics": song.meta["lyrics"]})
+                           "lyrics": song.meta["lyrics"],
+                           **{k: song.meta[k] for k in ("section_starts_s", "segment_frames")
+                              if k in song.meta}})
             with open(corpus_path, "w") as f:
                 json.dump(corpus, f, indent=2)
             print(f"[ok]   prompt {pi} {p['target_form']} seed {seed} "

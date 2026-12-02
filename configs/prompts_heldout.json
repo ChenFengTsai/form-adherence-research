@@ -1,0 +1,152 @@
+[
+ {
+  "target_form": "ABA",
+  "genre": "soul emotional female powerful vocal piano organ",
+  "lyrics": {
+   "A": [
+    "I kept the letters in a wooden box\nThe kind you open when the evening stops\nYour words are fading but I read them still\nAnd I don't know if I ever will",
+    "The house is quiet and the clocks are slow\nI leave the light on so the shadows go\nI tell myself that I am doing fine\nBut I still set the table for two at nine"
+   ],
+   "B": "Glass heart, handle with care\nYou held it once and left it there\nGlass heart, clear and thin\nYou can see the cracks within"
+  },
+  "song": "glass heart"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "ballad piano female soft vocal strings",
+  "lyrics": {
+   "A": [
+    "I kept the letters in a wooden box\nThe kind you open when the evening stops\nYour words are fading but I read them still\nAnd I don't know if I ever will",
+    "The house is quiet and the clocks are slow\nI leave the light on so the shadows go\nI tell myself that I am doing fine\nBut I still set the table for two at nine"
+   ],
+   "B": "Glass heart, handle with care\nYou held it once and left it there\nGlass heart, clear and thin\nYou can see the cracks within"
+  },
+  "song": "glass heart"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "soul emotional female powerful vocal piano organ",
+  "lyrics": {
+   "A": [
+    "I kept the letters in a wooden box\nThe kind you open when the evening stops\nYour words are fading but I read them still\nAnd I don't know if I ever will",
+    "The house is quiet and the clocks are slow\nI leave the light on so the shadows go\nI tell myself that I am doing fine\nBut I still set the table for two at nine",
+    "Maybe someday when the winter ends\nI'll learn to laugh with my oldest friends\nI'll put the letters on a higher shelf\nAnd learn to love the one I call myself"
+   ],
+   "B": "Glass heart, handle with care\nYou held it once and left it there\nGlass heart, clear and thin\nYou can see the cracks within"
+  },
+  "song": "glass heart"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "ballad piano female soft vocal strings",
+  "lyrics": {
+   "A": [
+    "I kept the letters in a wooden box\nThe kind you open when the evening stops\nYour words are fading but I read them still\nAnd I don't know if I ever will",
+    "The house is quiet and the clocks are slow\nI leave the light on so the shadows go\nI tell myself that I am doing fine\nBut I still set the table for two at nine"
+   ],
+   "B": "Glass heart, handle with care\nYou held it once and left it there\nGlass heart, clear and thin\nYou can see the cracks within",
+   "C": "Every piece that fell apart\nCatches light like a brand new start\nBroken things can still be bright\nShining softly in the night"
+  },
+  "song": "glass heart"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "blues soulful male raspy vocal electric guitar harmonica",
+  "lyrics": {
+   "A": [
+    "Ticket punched and the platform's bare\nCigarette smoke hanging in the air\nI got a suitcase and a heavy mind\nAnd everything I loved is left behind",
+    "Conductor calling out the stations' names\nLittle towns that all look the same\nThe whistle cries like it knows my pain\nRolling slowly through the falling rain"
+   ],
+   "B": "Midnight train, take me away\nFar from the trouble of yesterday\nMidnight train, rolling on\nI'll be gone before the dawn"
+  },
+  "song": "midnight train"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "jazz smooth female sultry vocal piano saxophone",
+  "lyrics": {
+   "A": [
+    "Ticket punched and the platform's bare\nCigarette smoke hanging in the air\nI got a suitcase and a heavy mind\nAnd everything I loved is left behind",
+    "Conductor calling out the stations' names\nLittle towns that all look the same\nThe whistle cries like it knows my pain\nRolling slowly through the falling rain"
+   ],
+   "B": "Midnight train, take me away\nFar from the trouble of yesterday\nMidnight train, rolling on\nI'll be gone before the dawn"
+  },
+  "song": "midnight train"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "blues soulful male raspy vocal electric guitar harmonica",
+  "lyrics": {
+   "A": [
+    "Ticket punched and the platform's bare\nCigarette smoke hanging in the air\nI got a suitcase and a heavy mind\nAnd everything I loved is left behind",
+    "Conductor calling out the stations' names\nLittle towns that all look the same\nThe whistle cries like it knows my pain\nRolling slowly through the falling rain",
+    "Dawn is breaking over unknown land\nI hold my future in an open hand\nMaybe this time I will find my place\nA brand new city and a kinder face"
+   ],
+   "B": "Midnight train, take me away\nFar from the trouble of yesterday\nMidnight train, rolling on\nI'll be gone before the dawn"
+  },
+  "song": "midnight train"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "jazz smooth female sultry vocal piano saxophone",
+  "lyrics": {
+   "A": [
+    "Ticket punched and the platform's bare\nCigarette smoke hanging in the air\nI got a suitcase and a heavy mind\nAnd everything I loved is left behind",
+    "Conductor calling out the stations' names\nLittle towns that all look the same\nThe whistle cries like it knows my pain\nRolling slowly through the falling rain"
+   ],
+   "B": "Midnight train, take me away\nFar from the trouble of yesterday\nMidnight train, rolling on\nI'll be gone before the dawn",
+   "C": "Steel on steel and the wheels keep turning\nOne more bridge behind me burning\nDon't look back, don't say my name\nI'm already on that midnight train"
+  },
+  "song": "midnight train"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "electronic chill male soft vocal synthesizer piano",
+  "lyrics": {
+   "A": [
+    "Floating high above the quiet earth\nI'm writing words of what this view is worth\nThe oceans shine like a sleeping eye\nAnd I'm just dust in a velvet sky",
+    "Every orbit takes me further still\nFrom the little house upon the hill\nI wonder if you see me passing by\nA tiny light that crosses through the sky"
+   ],
+   "B": "Postcard from the moon\nI'll be coming home soon\nPostcard from the stars\nYou're not as far as you are"
+  },
+  "song": "postcard from the moon"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "dream pop ethereal female airy vocal synthesizer",
+  "lyrics": {
+   "A": [
+    "Floating high above the quiet earth\nI'm writing words of what this view is worth\nThe oceans shine like a sleeping eye\nAnd I'm just dust in a velvet sky",
+    "Every orbit takes me further still\nFrom the little house upon the hill\nI wonder if you see me passing by\nA tiny light that crosses through the sky"
+   ],
+   "B": "Postcard from the moon\nI'll be coming home soon\nPostcard from the stars\nYou're not as far as you are"
+  },
+  "song": "postcard from the moon"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "electronic chill male soft vocal synthesizer piano",
+  "lyrics": {
+   "A": [
+    "Floating high above the quiet earth\nI'm writing words of what this view is worth\nThe oceans shine like a sleeping eye\nAnd I'm just dust in a velvet sky",
+    "Every orbit takes me further still\nFrom the little house upon the hill\nI wonder if you see me passing by\nA tiny light that crosses through the sky",
+    "When I return I'll bring you stones\nAnd tell you how it felt to be alone\nBut in the silence I was never lost\nI counted stars and I counted the cost"
+   ],
+   "B": "Postcard from the moon\nI'll be coming home soon\nPostcard from the stars\nYou're not as far as you are"
+  },
+  "song": "postcard from the moon"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "dream pop ethereal female airy vocal synthesizer",
+  "lyrics": {
+   "A": [
+    "Floating high above the quiet earth\nI'm writing words of what this view is worth\nThe oceans shine like a sleeping eye\nAnd I'm just dust in a velvet sky",
+    "Every orbit takes me further still\nFrom the little house upon the hill\nI wonder if you see me passing by\nA tiny light that crosses through the sky"
+   ],
+   "B": "Postcard from the moon\nI'll be coming home soon\nPostcard from the stars\nYou're not as far as you are",
+   "C": "Gravity can't hold a heart\nThat's been waiting from the start\nThrough the dark and through the cold\nI've got your hand still to hold"
+  },
+  "song": "postcard from the moon"
+ }
+]

@@ -1,0 +1,4 @@
+cd external/YuE/inference && PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python infer.py --cuda_idx 1 \
+  --stage1_model m-a-p/YuE-s1-7B-anneal-en-cot --stage2_model m-a-p/YuE-s2-1B-general \
+  --genre_txt {genre_file} --lyrics_txt {lyrics_file} --run_n_segments {n_segments} \
+  --stage2_batch_size 2 --output_dir {out_dir} --max_new_tokens 3000 --seed {seed}

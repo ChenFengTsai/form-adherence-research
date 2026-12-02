@@ -19,6 +19,11 @@ Methods compared:
   form-aware w=..   cuts fitted to the song's form (told the letter sequence,
                     e.g. ABACAB): repeats share a template, plus w x Foote
                     novelty at each cut. w=0 = template fit only
+  songformer ...    (--songformer_dir, from scripts/songformer_extract.py)
+                    "own count": SongFormer's own segmentation (it decides
+                    how many sections); "peaks": the n strongest peaks of its
+                    boundary score, n told like Foote; scored on the manifest
+                    frame grid and at its native ~8.3 frames/s
   equal cuts        what the metric falls back to when discovery fails
   random cuts       chance level (average of 20 random draws)
 If Foote is not clearly above equal and random cuts, it is not finding
@@ -42,9 +47,12 @@ import time
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from formadherence.segmentation import form_aware_boundaries, segment_boundaries
+from formadherence.segmentation import (_foote_novelty, form_aware_boundaries,
+                                       segment_boundaries)
 from formadherence.manifest import load_manifests
 from formadherence import audio_io
+from formadherence import songformer as sf
+from formadherence.labels import collapse_runs
 
 
 def hit_rate(est, ref, tol):
@@ -96,6 +104,17 @@ def main():
                     help="novelty weights for form-aware segmentation; '' = skip")
     ap.add_argument("--form_aware_kernel", type=int, default=24)
     ap.add_argument("--min_len_s", type=float, default=3.0)
+    ap.add_argument("--songformer_dir", default="",
+                    help="SongFormer cache from scripts/songformer_extract.py")
+    ap.add_argument("--songformer_min_gap_s", type=float, default=3.0)
+    ap.add_argument("--songformer_silence_mask", action=argparse.BooleanOptionalAction,
+                    default=True,
+                    help="drop SongFormer boundaries at segments it labels silence (default on)")
+    ap.add_argument("--combine_foote", default="",
+                    help="weights A for (1-A) SongFormer + A Foote novelty, e.g. 0.25,0.5")
+    ap.add_argument("--combine_kernel", type=int, default=24)
+    ap.add_argument("--collapse_repeats", action="store_true",
+                    help="merge runs of identical adjacent letters in the annotation (ABBA -> ABA)")
     ap.add_argument("--save_json", default="")
     args = ap.parse_args()
 
@@ -112,17 +131,31 @@ def main():
     fa_w = [float(w) for w in args.form_aware_weights.split(",") if w.strip()]
     methods = ([f"foote k={k} [{f}]" for f in feats for k in kernels]
                + [f"form-aware w={w:g} [{f}]" for f in feats for w in fa_w]
+               + (["songformer (own count)", "songformer peaks (count from form)",
+                   "songformer peaks, native 8.3 fps"] if args.songformer_dir else [])
+               + [f"sf+foote {float(a):g} peaks" for a in args.combine_foote.split(",")
+                  if a.strip() and args.songformer_dir]
                + ["equal cuts", "random cuts"])
     res = {m: {"f": {t: [] for t in tols}, "dev": [], "fallback": 0} for m in methods}
     n_songs, t0 = 0, time.time()
     for it in items:
         E = np.load(it["emb"])
         T = len(E)
-        ref_frames = [b for b in it["boundaries"] if 0 < b < T]
+        labs_it, bnds_it = [str(x) for x in it["labels"]], list(it["boundaries"])
+        if args.collapse_repeats:
+            labs_it, bnds_it = collapse_runs(labs_it, bnds_it)
+        ref_frames = [b for b in bnds_it if 0 < b < T]
         if not ref_frames:
             continue
         ref = [b / fr for b in ref_frames]
         n_b = len(ref_frames)
+        sfo = None
+        if args.songformer_dir:
+            sfo = sf.load(args.songformer_dir, audio_io.track_id(it) or "")
+            if sfo is None:
+                n_missing = res.setdefault("_missing", 0) + 1
+                res["_missing"] = n_missing
+                continue
         feat_arrays = {"embedding": E}
         if "chroma" in feats:
             p = audio.get(audio_io.track_id(it) or "")
@@ -133,8 +166,8 @@ def main():
                 [Cf, np.zeros((T - len(Cf), 12))])
         n_songs += 1
 
-        def record(name, est_frames, fell_back=False):
-            est = [b / fr for b in est_frames]
+        def record(name, est_frames, fell_back=False, seconds=False):
+            est = list(est_frames) if seconds else [b / fr for b in est_frames]
             for t in tols:
                 res[name]["f"][t].append(hit_rate(est, ref, t)[2])
             res[name]["dev"].append(median_dev(est, ref))
@@ -148,13 +181,37 @@ def main():
                 if fell:          # what the metric does: equal cuts
                     est = [round(T * j / (n_b + 1)) for j in range(1, n_b + 1)]
                 record(f"foote k={k} [{f}]", est, fell)
-            letters = [str(l) for l in it["labels"]]
+            letters = labs_it
             if len(letters) == n_b + 1:
                 for w in fa_w:
                     est = form_aware_boundaries(
                         X, letters, kernel_size=args.form_aware_kernel, novelty_weight=w,
                         min_len=max(1, int(round(args.min_len_s * fr))))
                     record(f"form-aware w={w:g} [{f}]", est, len(est) != n_b)
+        if sfo is not None:
+            curve, sfps, dur, own = sfo
+            if args.songformer_silence_mask:
+                curve, _ = sf.mask_silence(curve, sfps, own)
+            own_b = sf.own_boundaries_s(own, dur)
+            if args.songformer_silence_mask:
+                own_b = sf.drop_near(own_b, sf.silence_times(own))
+            record("songformer (own count)", own_b, seconds=True)
+            pk = sf.peak_boundaries_s(curve, sfps, n_b, args.songformer_min_gap_s)
+            fell = len(pk) != n_b
+            if fell:
+                pk = [T / fr * j / (n_b + 1) for j in range(1, n_b + 1)]
+            record("songformer peaks, native 8.3 fps", pk, fell, seconds=True)
+            record("songformer peaks (count from form)", sf.to_frames(pk, fr, T), fell)
+            for a in [float(x) for x in args.combine_foote.split(",") if x.strip()]:
+                cc = sf.combine_with_novelty(curve, sfps, _foote_novelty(E, args.combine_kernel),
+                                             fr, a)
+                if args.songformer_silence_mask:
+                    cc, _ = sf.mask_silence(cc, sfps, own)
+                pk2 = sf.peak_boundaries_s(cc, sfps, n_b, args.songformer_min_gap_s)
+                fell2 = len(pk2) != n_b
+                if fell2:
+                    pk2 = [T / fr * j / (n_b + 1) for j in range(1, n_b + 1)]
+                record(f"sf+foote {a:g} peaks", sf.to_frames(pk2, fr, T), fell2)
         record("equal cuts", [round(T * j / (n_b + 1)) for j in range(1, n_b + 1)])
         # random: average over 20 draws, recorded as one song-level value
         draws = {t: [] for t in tols}
@@ -177,6 +234,8 @@ def main():
         "   median dev (s)   fell back"
     print(head)
     out = {}
+    if res.get("_missing"):
+        print(f"  ({res['_missing']} songs skipped: no SongFormer output)")
     for m in methods:
         r = res[m]
         fs = [float(np.mean(r["f"][t])) for t in tols]

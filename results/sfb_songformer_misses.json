@@ -1,0 +1,2565 @@
+{
+  "settings": {
+    "manifest": "data/msa/songformbench_manifest.json",
+    "songformer_dir": "/storage/ssd1/richtsai1103/form-adherence-research/cache/songformer",
+    "frame_rate": 2.0,
+    "tol": 3.0,
+    "min_gap_s": 3.0,
+    "extra": 3,
+    "limit": 0,
+    "save_json": "results/sfb_songformer_misses.json",
+    "save_csv": "results/sfb_songformer_misses.csv"
+  },
+  "overall": {
+    "boundaries": 2901,
+    "missed": 458,
+    "spare": 458
+  },
+  "by_transition": {
+    "chorus -> intro": {
+      "n": 1,
+      "miss_rate": 1.0
+    },
+    "inst -> intro": {
+      "n": 1,
+      "miss_rate": 1.0
+    },
+    "verse -> outro": {
+      "n": 7,
+      "miss_rate": 0.5714285714285714
+    },
+    "intro -> inst": {
+      "n": 7,
+      "miss_rate": 0.5714285714285714
+    },
+    "intro -> intro": {
+      "n": 15,
+      "miss_rate": 0.5333333333333333
+    },
+    "pre-chorus -> pre-chorus": {
+      "n": 30,
+      "miss_rate": 0.4
+    },
+    "outro -> inst": {
+      "n": 6,
+      "miss_rate": 0.3333333333333333
+    },
+    "verse -> verse": {
+      "n": 153,
+      "miss_rate": 0.32679738562091504
+    },
+    "verse -> inst": {
+      "n": 26,
+      "miss_rate": 0.3076923076923077
+    },
+    "verse -> bridge": {
+      "n": 10,
+      "miss_rate": 0.3
+    },
+    "chorus -> outro": {
+      "n": 177,
+      "miss_rate": 0.2768361581920904
+    },
+    "chorus -> chorus": {
+      "n": 376,
+      "miss_rate": 0.26063829787234044
+    },
+    "verse -> pre-chorus": {
+      "n": 227,
+      "miss_rate": 0.2555066079295154
+    },
+    "inst -> bridge": {
+      "n": 20,
+      "miss_rate": 0.25
+    },
+    "inst -> outro": {
+      "n": 16,
+      "miss_rate": 0.25
+    },
+    "bridge -> outro": {
+      "n": 17,
+      "miss_rate": 0.23529411764705882
+    },
+    "outro -> outro": {
+      "n": 25,
+      "miss_rate": 0.2
+    },
+    "intro -> pre-chorus": {
+      "n": 5,
+      "miss_rate": 0.2
+    },
+    "bridge -> verse": {
+      "n": 16,
+      "miss_rate": 0.1875
+    },
+    "bridge -> bridge": {
+      "n": 17,
+      "miss_rate": 0.17647058823529413
+    },
+    "chorus -> inst": {
+      "n": 216,
+      "miss_rate": 0.17592592592592593
+    },
+    "pre-chorus -> bridge": {
+      "n": 6,
+      "miss_rate": 0.16666666666666666
+    },
+    "pre-chorus -> outro": {
+      "n": 6,
+      "miss_rate": 0.16666666666666666
+    },
+    "intro -> chorus": {
+      "n": 29,
+      "miss_rate": 0.13793103448275862
+    },
+    "inst -> inst": {
+      "n": 44,
+      "miss_rate": 0.13636363636363635
+    },
+    "bridge -> inst": {
+      "n": 22,
+      "miss_rate": 0.13636363636363635
+    },
+    "chorus -> bridge": {
+      "n": 118,
+      "miss_rate": 0.11864406779661017
+    },
+    "bridge -> chorus": {
+      "n": 91,
+      "miss_rate": 0.0989010989010989
+    },
+    "inst -> chorus": {
+      "n": 68,
+      "miss_rate": 0.08823529411764706
+    },
+    "inst -> pre-chorus": {
+      "n": 13,
+      "miss_rate": 0.07692307692307693
+    },
+    "verse -> chorus": {
+      "n": 313,
+      "miss_rate": 0.07348242811501597
+    },
+    "intro -> verse": {
+      "n": 224,
+      "miss_rate": 0.044642857142857144
+    },
+    "chorus -> verse": {
+      "n": 168,
+      "miss_rate": 0.041666666666666664
+    },
+    "inst -> verse": {
+      "n": 159,
+      "miss_rate": 0.03773584905660377
+    },
+    "pre-chorus -> chorus": {
+      "n": 239,
+      "miss_rate": 0.02510460251046025
+    },
+    "chorus -> pre-chorus": {
+      "n": 8,
+      "miss_rate": 0.0
+    },
+    "bridge -> pre-chorus": {
+      "n": 8,
+      "miss_rate": 0.0
+    },
+    "pre-chorus -> inst": {
+      "n": 6,
+      "miss_rate": 0.0
+    },
+    "pre-chorus -> verse": {
+      "n": 5,
+      "miss_rate": 0.0
+    },
+    "outro -> chorus": {
+      "n": 5,
+      "miss_rate": 0.0
+    },
+    "outro -> verse": {
+      "n": 1,
+      "miss_rate": 0.0
+    }
+  },
+  "by_shorter_neighbour": {
+    "0-4 s": {
+      "n": 10,
+      "miss_rate": 0.5
+    },
+    "4-8 s": {
+      "n": 132,
+      "miss_rate": 0.26515151515151514
+    },
+    "8-15 s": {
+      "n": 1062,
+      "miss_rate": 0.21092278719397364
+    },
+    ">30 s": {
+      "n": 137,
+      "miss_rate": 0.145985401459854
+    },
+    "15-30 s": {
+      "n": 1560,
+      "miss_rate": 0.11153846153846154
+    }
+  },
+  "by_position": {
+    "last": {
+      "n": 287,
+      "miss_rate": 0.24738675958188153
+    },
+    "middle": {
+      "n": 2327,
+      "miss_rate": 0.15212720240653202
+    },
+    "first": {
+      "n": 287,
+      "miss_rate": 0.11498257839721254
+    }
+  },
+  "by_same_letter": {
+    "True": {
+      "n": 660,
+      "miss_rate": 0.27575757575757576
+    },
+    "False": {
+      "n": 2241,
+      "miss_rate": 0.12315930388219545
+    }
+  },
+  "by_dataset": {
+    "sfb_cn": {
+      "n": 1095,
+      "miss_rate": 0.16529680365296803
+    },
+    "sfb_hx": {
+      "n": 1806,
+      "miss_rate": 0.15337763012181616
+    }
+  },
+  "missed_evidence": {
+    "weak peak, far down the ranking": 168,
+    "flat: SongFormer saw nothing (<0.1)": 200,
+    "peak just outside the top K-1 (rank <= K-1+3)": 87,
+    "strong peak, in the top K-1": 3
+  },
+  "missed_in_own_segmentation": 212,
+  "spare": {
+    "inside": {
+      "intro": 49,
+      "chorus": 149,
+      "outro": 125,
+      "verse": 56,
+      "pre-chorus": 8,
+      "inst": 42,
+      "bridge": 29
+    },
+    "middle_share": 0.6921397379912664,
+    "long_section_share": 0.425764192139738,
+    "in_own_segmentation": 0.8013100436681223,
+    "median_dist_s": 14.7
+  },
+  "own_count_vs_annotated": {
+    "fewer": 58,
+    "same": 43,
+    "more": 186
+  },
+  "songs": [
+    {
+      "id": "cn_BC_01bc5b",
+      "dataset": "sfb_cn",
+      "n_boundaries": 9,
+      "n_missed": 1,
+      "own_count": 15,
+      "annotated_count": 10
+    },
+    {
+      "id": "cn_BC_032f29",
+      "dataset": "sfb_cn",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 10
+    },
+    {
+      "id": "cn_BC_04e35a",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 3,
+      "own_count": 22,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_0628e9",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_097508",
+      "dataset": "sfb_cn",
+      "n_boundaries": 14,
+      "n_missed": 1,
+      "own_count": 19,
+      "annotated_count": 15
+    },
+    {
+      "id": "cn_BC_09a8cb",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_0d57a8",
+      "dataset": "sfb_cn",
+      "n_boundaries": 13,
+      "n_missed": 3,
+      "own_count": 18,
+      "annotated_count": 14
+    },
+    {
+      "id": "cn_BC_0dd6dc",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_0ed1a5",
+      "dataset": "sfb_cn",
+      "n_boundaries": 13,
+      "n_missed": 0,
+      "own_count": 14,
+      "annotated_count": 14
+    },
+    {
+      "id": "cn_BC_102d5a",
+      "dataset": "sfb_cn",
+      "n_boundaries": 8,
+      "n_missed": 1,
+      "own_count": 12,
+      "annotated_count": 9
+    },
+    {
+      "id": "cn_BC_10a455",
+      "dataset": "sfb_cn",
+      "n_boundaries": 14,
+      "n_missed": 2,
+      "own_count": 16,
+      "annotated_count": 15
+    },
+    {
+      "id": "cn_BC_14af06",
+      "dataset": "sfb_cn",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 10,
+      "annotated_count": 9
+    },
+    {
+      "id": "cn_BC_15de31",
+      "dataset": "sfb_cn",
+      "n_boundaries": 6,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 7
+    },
+    {
+      "id": "cn_BC_18a49a",
+      "dataset": "sfb_cn",
+      "n_boundaries": 14,
+      "n_missed": 2,
+      "own_count": 17,
+      "annotated_count": 15
+    },
+    {
+      "id": "cn_BC_1ceb17",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 16,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_260c12",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_26e8a5",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 16,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_282ece",
+      "dataset": "sfb_cn",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 16,
+      "annotated_count": 11
+    },
+    {
+      "id": "cn_BC_297b80",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 2,
+      "own_count": 13,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_29b8cc",
+      "dataset": "sfb_cn",
+      "n_boundaries": 14,
+      "n_missed": 2,
+      "own_count": 13,
+      "annotated_count": 15
+    },
+    {
+      "id": "cn_BC_2a49b8",
+      "dataset": "sfb_cn",
+      "n_boundaries": 13,
+      "n_missed": 3,
+      "own_count": 11,
+      "annotated_count": 14
+    },
+    {
+      "id": "cn_BC_2a5770",
+      "dataset": "sfb_cn",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 12,
+      "annotated_count": 9
+    },
+    {
+      "id": "cn_BC_2b7db0",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_2cf9bb",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 4,
+      "own_count": 11,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_368486",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 16,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_36a6f0",
+      "dataset": "sfb_cn",
+      "n_boundaries": 8,
+      "n_missed": 1,
+      "own_count": 12,
+      "annotated_count": 9
+    },
+    {
+      "id": "cn_BC_3c7bda",
+      "dataset": "sfb_cn",
+      "n_boundaries": 13,
+      "n_missed": 4,
+      "own_count": 10,
+      "annotated_count": 14
+    },
+    {
+      "id": "cn_BC_411439",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 2,
+      "own_count": 14,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_42b7f4",
+      "dataset": "sfb_cn",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 9,
+      "annotated_count": 11
+    },
+    {
+      "id": "cn_BC_463ef1",
+      "dataset": "sfb_cn",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 10,
+      "annotated_count": 10
+    },
+    {
+      "id": "cn_BC_4728ac",
+      "dataset": "sfb_cn",
+      "n_boundaries": 16,
+      "n_missed": 3,
+      "own_count": 18,
+      "annotated_count": 17
+    },
+    {
+      "id": "cn_BC_48839d",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 1,
+      "own_count": 15,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_48ec47",
+      "dataset": "sfb_cn",
+      "n_boundaries": 9,
+      "n_missed": 1,
+      "own_count": 20,
+      "annotated_count": 10
+    },
+    {
+      "id": "cn_BC_49fe3d",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 17,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_4cdf7e",
+      "dataset": "sfb_cn",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 13,
+      "annotated_count": 10
+    },
+    {
+      "id": "cn_BC_4e1982",
+      "dataset": "sfb_cn",
+      "n_boundaries": 13,
+      "n_missed": 3,
+      "own_count": 15,
+      "annotated_count": 14
+    },
+    {
+      "id": "cn_BC_4eb0b0",
+      "dataset": "sfb_cn",
+      "n_boundaries": 5,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 6
+    },
+    {
+      "id": "cn_BC_57b31d",
+      "dataset": "sfb_cn",
+      "n_boundaries": 15,
+      "n_missed": 2,
+      "own_count": 19,
+      "annotated_count": 16
+    },
+    {
+      "id": "cn_BC_5cd6a6",
+      "dataset": "sfb_cn",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 11,
+      "annotated_count": 11
+    },
+    {
+      "id": "cn_BC_5d9d07",
+      "dataset": "sfb_cn",
+      "n_boundaries": 15,
+      "n_missed": 2,
+      "own_count": 14,
+      "annotated_count": 16
+    },
+    {
+      "id": "cn_BC_5e5b4e",
+      "dataset": "sfb_cn",
+      "n_boundaries": 13,
+      "n_missed": 3,
+      "own_count": 9,
+      "annotated_count": 14
+    },
+    {
+      "id": "cn_BC_5f43b6",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 1,
+      "own_count": 14,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_5fbd25",
+      "dataset": "sfb_cn",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 19,
+      "annotated_count": 11
+    },
+    {
+      "id": "cn_BC_637782",
+      "dataset": "sfb_cn",
+      "n_boundaries": 7,
+      "n_missed": 0,
+      "own_count": 9,
+      "annotated_count": 8
+    },
+    {
+      "id": "cn_BC_67736d",
+      "dataset": "sfb_cn",
+      "n_boundaries": 13,
+      "n_missed": 0,
+      "own_count": 16,
+      "annotated_count": 14
+    },
+    {
+      "id": "cn_BC_6aaaba",
+      "dataset": "sfb_cn",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 11
+    },
+    {
+      "id": "cn_BC_6e30bb",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 12,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_730854",
+      "dataset": "sfb_cn",
+      "n_boundaries": 14,
+      "n_missed": 4,
+      "own_count": 13,
+      "annotated_count": 15
+    },
+    {
+      "id": "cn_BC_73302e",
+      "dataset": "sfb_cn",
+      "n_boundaries": 7,
+      "n_missed": 2,
+      "own_count": 13,
+      "annotated_count": 8
+    },
+    {
+      "id": "cn_BC_74d388",
+      "dataset": "sfb_cn",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 10,
+      "annotated_count": 9
+    },
+    {
+      "id": "cn_BC_74ee2f",
+      "dataset": "sfb_cn",
+      "n_boundaries": 7,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 8
+    },
+    {
+      "id": "cn_BC_76d479",
+      "dataset": "sfb_cn",
+      "n_boundaries": 7,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 8
+    },
+    {
+      "id": "cn_BC_816586",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 4,
+      "own_count": 18,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_82987a",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_842fc4",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 2,
+      "own_count": 15,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_844c7c",
+      "dataset": "sfb_cn",
+      "n_boundaries": 14,
+      "n_missed": 2,
+      "own_count": 16,
+      "annotated_count": 15
+    },
+    {
+      "id": "cn_BC_86394e",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 4,
+      "own_count": 13,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_899079",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 2,
+      "own_count": 19,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_8b654b",
+      "dataset": "sfb_cn",
+      "n_boundaries": 13,
+      "n_missed": 1,
+      "own_count": 14,
+      "annotated_count": 14
+    },
+    {
+      "id": "cn_BC_8f7883",
+      "dataset": "sfb_cn",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 12,
+      "annotated_count": 11
+    },
+    {
+      "id": "cn_BC_910509",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_931913",
+      "dataset": "sfb_cn",
+      "n_boundaries": 13,
+      "n_missed": 2,
+      "own_count": 17,
+      "annotated_count": 14
+    },
+    {
+      "id": "cn_BC_946983",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 15,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_9d8de9",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 14,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_9e4679",
+      "dataset": "sfb_cn",
+      "n_boundaries": 10,
+      "n_missed": 0,
+      "own_count": 11,
+      "annotated_count": 11
+    },
+    {
+      "id": "cn_BC_a17e6e",
+      "dataset": "sfb_cn",
+      "n_boundaries": 14,
+      "n_missed": 1,
+      "own_count": 12,
+      "annotated_count": 15
+    },
+    {
+      "id": "cn_BC_a1fc29",
+      "dataset": "sfb_cn",
+      "n_boundaries": 7,
+      "n_missed": 2,
+      "own_count": 10,
+      "annotated_count": 8
+    },
+    {
+      "id": "cn_BC_a236e2",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 2,
+      "own_count": 14,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_a7b692",
+      "dataset": "sfb_cn",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 18,
+      "annotated_count": 11
+    },
+    {
+      "id": "cn_BC_ab86e3",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 2,
+      "own_count": 15,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_aba4d0",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 17,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_ae171e",
+      "dataset": "sfb_cn",
+      "n_boundaries": 8,
+      "n_missed": 0,
+      "own_count": 10,
+      "annotated_count": 9
+    },
+    {
+      "id": "cn_BC_ae1740",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 16,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_b3f0b6",
+      "dataset": "sfb_cn",
+      "n_boundaries": 5,
+      "n_missed": 2,
+      "own_count": 6,
+      "annotated_count": 6
+    },
+    {
+      "id": "cn_BC_b4b891",
+      "dataset": "sfb_cn",
+      "n_boundaries": 13,
+      "n_missed": 2,
+      "own_count": 15,
+      "annotated_count": 14
+    },
+    {
+      "id": "cn_BC_b733ce",
+      "dataset": "sfb_cn",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 12,
+      "annotated_count": 11
+    },
+    {
+      "id": "cn_BC_bbc4d5",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 12,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_bbdfba",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 4,
+      "own_count": 16,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_bd4f95",
+      "dataset": "sfb_cn",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 8,
+      "annotated_count": 10
+    },
+    {
+      "id": "cn_BC_c0bd2e",
+      "dataset": "sfb_cn",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 13,
+      "annotated_count": 10
+    },
+    {
+      "id": "cn_BC_d0e374",
+      "dataset": "sfb_cn",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 12,
+      "annotated_count": 9
+    },
+    {
+      "id": "cn_BC_d1c246",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 15,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_d1e94f",
+      "dataset": "sfb_cn",
+      "n_boundaries": 16,
+      "n_missed": 3,
+      "own_count": 9,
+      "annotated_count": 17
+    },
+    {
+      "id": "cn_BC_d27a27",
+      "dataset": "sfb_cn",
+      "n_boundaries": 13,
+      "n_missed": 1,
+      "own_count": 15,
+      "annotated_count": 14
+    },
+    {
+      "id": "cn_BC_dd349f",
+      "dataset": "sfb_cn",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 18,
+      "annotated_count": 11
+    },
+    {
+      "id": "cn_BC_dd6b5e",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_e13fac",
+      "dataset": "sfb_cn",
+      "n_boundaries": 14,
+      "n_missed": 4,
+      "own_count": 12,
+      "annotated_count": 15
+    },
+    {
+      "id": "cn_BC_e28d34",
+      "dataset": "sfb_cn",
+      "n_boundaries": 9,
+      "n_missed": 1,
+      "own_count": 11,
+      "annotated_count": 10
+    },
+    {
+      "id": "cn_BC_e5d471",
+      "dataset": "sfb_cn",
+      "n_boundaries": 13,
+      "n_missed": 7,
+      "own_count": 15,
+      "annotated_count": 14
+    },
+    {
+      "id": "cn_BC_ebc12b",
+      "dataset": "sfb_cn",
+      "n_boundaries": 9,
+      "n_missed": 4,
+      "own_count": 18,
+      "annotated_count": 10
+    },
+    {
+      "id": "cn_BC_ec5e82",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_eeb543",
+      "dataset": "sfb_cn",
+      "n_boundaries": 16,
+      "n_missed": 3,
+      "own_count": 18,
+      "annotated_count": 17
+    },
+    {
+      "id": "cn_BC_f02cb6",
+      "dataset": "sfb_cn",
+      "n_boundaries": 6,
+      "n_missed": 1,
+      "own_count": 7,
+      "annotated_count": 7
+    },
+    {
+      "id": "cn_BC_f16a30",
+      "dataset": "sfb_cn",
+      "n_boundaries": 15,
+      "n_missed": 1,
+      "own_count": 17,
+      "annotated_count": 16
+    },
+    {
+      "id": "cn_BC_f30aa4",
+      "dataset": "sfb_cn",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 10
+    },
+    {
+      "id": "cn_BC_f60a41",
+      "dataset": "sfb_cn",
+      "n_boundaries": 12,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 13
+    },
+    {
+      "id": "cn_BC_f7b047",
+      "dataset": "sfb_cn",
+      "n_boundaries": 9,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 10
+    },
+    {
+      "id": "cn_BC_fcf993",
+      "dataset": "sfb_cn",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 14,
+      "annotated_count": 11
+    },
+    {
+      "id": "cn_BC_fddbc0",
+      "dataset": "sfb_cn",
+      "n_boundaries": 11,
+      "n_missed": 0,
+      "own_count": 11,
+      "annotated_count": 12
+    },
+    {
+      "id": "cn_BC_fed851",
+      "dataset": "sfb_cn",
+      "n_boundaries": 9,
+      "n_missed": 1,
+      "own_count": 14,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0001_12step",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 7,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0004_abc",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 10,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0013_athingaboutyou",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 2,
+      "own_count": 17,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0022_betteroffalone",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 12,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0028_blackmagic",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 4,
+      "own_count": 12,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0030_bodymovin",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 9,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0040_bustamove",
+      "dataset": "sfb_hx",
+      "n_boundaries": 5,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 6
+    },
+    {
+      "id": "BHX_0041_calabria",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 0,
+      "own_count": 10,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0043_callmemaybe",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0047_chinacatsunflower",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 3,
+      "own_count": 9,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0053_commander",
+      "dataset": "sfb_hx",
+      "n_boundaries": 5,
+      "n_missed": 2,
+      "own_count": 10,
+      "annotated_count": 6
+    },
+    {
+      "id": "BHX_0054_conceited",
+      "dataset": "sfb_hx",
+      "n_boundaries": 6,
+      "n_missed": 2,
+      "own_count": 8,
+      "annotated_count": 7
+    },
+    {
+      "id": "BHX_0067_deep",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 13,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0069_digginmedown",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 19,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0073_disturbia",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 2,
+      "own_count": 10,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0077_dontsweat",
+      "dataset": "sfb_hx",
+      "n_boundaries": 5,
+      "n_missed": 3,
+      "own_count": 10,
+      "annotated_count": 6
+    },
+    {
+      "id": "BHX_0081_downonme",
+      "dataset": "sfb_hx",
+      "n_boundaries": 6,
+      "n_missed": 1,
+      "own_count": 8,
+      "annotated_count": 7
+    },
+    {
+      "id": "BHX_0088_everybody",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 1,
+      "own_count": 9,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0090_fearofthedarklive",
+      "dataset": "sfb_hx",
+      "n_boundaries": 17,
+      "n_missed": 3,
+      "own_count": 26,
+      "annotated_count": 18
+    },
+    {
+      "id": "BHX_0098_floods",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 3,
+      "own_count": 22,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0105_getdownonit",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0107_getlow",
+      "dataset": "sfb_hx",
+      "n_boundaries": 6,
+      "n_missed": 2,
+      "own_count": 9,
+      "annotated_count": 7
+    },
+    {
+      "id": "BHX_0112_giveitup",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 10,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0115_gonnamakeyousweat",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 7,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0122_heardemall",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 7,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0123_heavyduty",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 4,
+      "own_count": 19,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0139_imcomingout",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 0,
+      "own_count": 9,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0141_indaclub",
+      "dataset": "sfb_hx",
+      "n_boundaries": 6,
+      "n_missed": 1,
+      "own_count": 9,
+      "annotated_count": 7
+    },
+    {
+      "id": "BHX_0143_informer",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 2,
+      "own_count": 8,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0149_johnnyguitar",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0153_lalaland",
+      "dataset": "sfb_hx",
+      "n_boundaries": 6,
+      "n_missed": 2,
+      "own_count": 9,
+      "annotated_count": 7
+    },
+    {
+      "id": "BHX_0158_letitrock",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0160_likeag6",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 1,
+      "own_count": 12,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0165_lucretia",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 12,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0168_maneater",
+      "dataset": "sfb_hx",
+      "n_boundaries": 5,
+      "n_missed": 1,
+      "own_count": 9,
+      "annotated_count": 6
+    },
+    {
+      "id": "BHX_0184_myprerogative",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 1,
+      "own_count": 11,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0185_nasty",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 1,
+      "own_count": 9,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0189_neversaynever",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 1,
+      "own_count": 8,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0197_nothinonyou",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0207_oopsohmy",
+      "dataset": "sfb_hx",
+      "n_boundaries": 5,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 6
+    },
+    {
+      "id": "BHX_0214_planetrock",
+      "dataset": "sfb_hx",
+      "n_boundaries": 6,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 7
+    },
+    {
+      "id": "BHX_0216_poison",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 9,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0231_rightthurr",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 1,
+      "own_count": 7,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0233_rocknrollnightmare",
+      "dataset": "sfb_hx",
+      "n_boundaries": 16,
+      "n_missed": 4,
+      "own_count": 13,
+      "annotated_count": 17
+    },
+    {
+      "id": "BHX_0239_sandm",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0272_teachmehowtojerk",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 9,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0273_technologic",
+      "dataset": "sfb_hx",
+      "n_boundaries": 6,
+      "n_missed": 2,
+      "own_count": 10,
+      "annotated_count": 7
+    },
+    {
+      "id": "BHX_0276_texasflood",
+      "dataset": "sfb_hx",
+      "n_boundaries": 5,
+      "n_missed": 2,
+      "own_count": 16,
+      "annotated_count": 6
+    },
+    {
+      "id": "BHX_0278_thatsthahomie",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 1,
+      "own_count": 26,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0279_thebreaks",
+      "dataset": "sfb_hx",
+      "n_boundaries": 6,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 7
+    },
+    {
+      "id": "BHX_0280_thedayitriedtolive",
+      "dataset": "sfb_hx",
+      "n_boundaries": 12,
+      "n_missed": 1,
+      "own_count": 18,
+      "annotated_count": 13
+    },
+    {
+      "id": "BHX_0306_werunthis",
+      "dataset": "sfb_hx",
+      "n_boundaries": 6,
+      "n_missed": 1,
+      "own_count": 8,
+      "annotated_count": 7
+    },
+    {
+      "id": "BHX_0319_withoutyou",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 15,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0328_youmakemefeeldc",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 1,
+      "own_count": 12,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0329_youreajerk",
+      "dataset": "sfb_hx",
+      "n_boundaries": 5,
+      "n_missed": 2,
+      "own_count": 7,
+      "annotated_count": 6
+    },
+    {
+      "id": "BHX_0331_againstallodds",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 3,
+      "own_count": 11,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0332_alejandro",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0334_alltherightplaces",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 9,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0337_alwayssomethingthere",
+      "dataset": "sfb_hx",
+      "n_boundaries": 14,
+      "n_missed": 5,
+      "own_count": 14,
+      "annotated_count": 15
+    },
+    {
+      "id": "BHX_0346_birthdaydress",
+      "dataset": "sfb_hx",
+      "n_boundaries": 6,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 7
+    },
+    {
+      "id": "BHX_0364_deuces",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 1,
+      "own_count": 19,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0371_downunder",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 12,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0378_effinperfect",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 0,
+      "own_count": 9,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0392_givemeyourhand",
+      "dataset": "sfb_hx",
+      "n_boundaries": 13,
+      "n_missed": 0,
+      "own_count": 14,
+      "annotated_count": 14
+    },
+    {
+      "id": "BHX_0393_giveyourheartabreak",
+      "dataset": "sfb_hx",
+      "n_boundaries": 13,
+      "n_missed": 0,
+      "own_count": 13,
+      "annotated_count": 14
+    },
+    {
+      "id": "BHX_0415_illbewaiting",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 10,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0419_itgirl",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 2,
+      "own_count": 8,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0424_justadream",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0426_justcantgetenough",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0436_loveactually",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0442_lullaby",
+      "dataset": "sfb_hx",
+      "n_boundaries": 12,
+      "n_missed": 3,
+      "own_count": 13,
+      "annotated_count": 13
+    },
+    {
+      "id": "BHX_0450_more",
+      "dataset": "sfb_hx",
+      "n_boundaries": 13,
+      "n_missed": 0,
+      "own_count": 14,
+      "annotated_count": 14
+    },
+    {
+      "id": "BHX_0453_mygirl",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 3,
+      "own_count": 20,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0456_nohands",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 0,
+      "own_count": 19,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0457_nothing",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 18,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0466_onthedarkside",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 7,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0469_ordinaryworld",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 20,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0470_ours",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 15,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0474_pleasedontgo",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 1,
+      "own_count": 12,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0477_poundthealarm",
+      "dataset": "sfb_hx",
+      "n_boundaries": 12,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 13
+    },
+    {
+      "id": "BHX_0479_pricetag",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 1,
+      "own_count": 8,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0480_raiseyourglass",
+      "dataset": "sfb_hx",
+      "n_boundaries": 12,
+      "n_missed": 1,
+      "own_count": 12,
+      "annotated_count": 13
+    },
+    {
+      "id": "BHX_0483_ridinsolo",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 9,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0484_rockthatbody",
+      "dataset": "sfb_hx",
+      "n_boundaries": 13,
+      "n_missed": 2,
+      "own_count": 15,
+      "annotated_count": 14
+    },
+    {
+      "id": "BHX_0489_shakeyourbody",
+      "dataset": "sfb_hx",
+      "n_boundaries": 12,
+      "n_missed": 1,
+      "own_count": 14,
+      "annotated_count": 13
+    },
+    {
+      "id": "BHX_0491_skyscraper",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 12,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0493_somebodysheartbreak",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 2,
+      "own_count": 16,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0503_stucklikeglue",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 3,
+      "own_count": 12,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0504_suspiciousminds",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 16,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0512_theshowgoeson",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 0,
+      "own_count": 17,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0516_thisorthat",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 0,
+      "own_count": 11,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0517_tilltheworldends",
+      "dataset": "sfb_hx",
+      "n_boundaries": 14,
+      "n_missed": 1,
+      "own_count": 16,
+      "annotated_count": 15
+    },
+    {
+      "id": "BHX_0524_undoit",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 3,
+      "own_count": 11,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0541_youdroppedabombonme",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 3,
+      "own_count": 13,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0555_allaroundme",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 11,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0557_alligator",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 8,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0558_allnightlong",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0570_aslongasyouloveme",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 17,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0571_atlantis",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 14,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0576_barbrastreisand",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 0,
+      "own_count": 14,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0578_bealright",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 6,
+      "own_count": 10,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0588_believe",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 12,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0591_biggirlsdontcry",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 15,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0592_blameit",
+      "dataset": "sfb_hx",
+      "n_boundaries": 16,
+      "n_missed": 2,
+      "own_count": 16,
+      "annotated_count": 17
+    },
+    {
+      "id": "BHX_0599_boyfriend",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 0,
+      "own_count": 8,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0611_catchingfeelings",
+      "dataset": "sfb_hx",
+      "n_boundaries": 6,
+      "n_missed": 0,
+      "own_count": 10,
+      "annotated_count": 7
+    },
+    {
+      "id": "BHX_0621_clubcanthandleme",
+      "dataset": "sfb_hx",
+      "n_boundaries": 16,
+      "n_missed": 1,
+      "own_count": 24,
+      "annotated_count": 17
+    },
+    {
+      "id": "BHX_0623_comeongethigher",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 9,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0626_coolerthanme",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 1,
+      "own_count": 15,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0631_curiosity",
+      "dataset": "sfb_hx",
+      "n_boundaries": 14,
+      "n_missed": 3,
+      "own_count": 13,
+      "annotated_count": 15
+    },
+    {
+      "id": "BHX_0649_down",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 14,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0653_dynamite",
+      "dataset": "sfb_hx",
+      "n_boundaries": 16,
+      "n_missed": 4,
+      "own_count": 19,
+      "annotated_count": 17
+    },
+    {
+      "id": "BHX_0658_evacuatethedancefloor",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 14,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0666_fallin",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 13,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0668_fallinganthem",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 0,
+      "own_count": 16,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0671_feedback",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 12,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0674_feelsocloseextendedmix",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 0,
+      "own_count": 17,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0685_forgottolaugh",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 8,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0705_haditall",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0707_halfwaygone",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 11,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0714_hell",
+      "dataset": "sfb_hx",
+      "n_boundaries": 12,
+      "n_missed": 3,
+      "own_count": 8,
+      "annotated_count": 13
+    },
+    {
+      "id": "BHX_0717_heysoulsister",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 2,
+      "own_count": 10,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0724_hotmessdj",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 0,
+      "own_count": 9,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0729_hurricane",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0731_icouldntbeyourfriend",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 18,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0735_ifuseeamy",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0741_iknowyoucare",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 3,
+      "own_count": 10,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0743_iminloveiwannadoit",
+      "dataset": "sfb_hx",
+      "n_boundaries": 21,
+      "n_missed": 3,
+      "own_count": 26,
+      "annotated_count": 22
+    },
+    {
+      "id": "BHX_0744_immabe",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 11,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0747_imreal",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0748_imyours",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 0,
+      "own_count": 15,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0752_inmyhead",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 0,
+      "own_count": 11,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0763_iwasafool",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0770_kingofmycastle",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 14,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0777_lebump",
+      "dataset": "sfb_hx",
+      "n_boundaries": 6,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 7
+    },
+    {
+      "id": "BHX_0780_letmebereal",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 0,
+      "own_count": 13,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0786_livelikeweredying",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0787_liveyourlife",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 0,
+      "own_count": 16,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0793_lovegame",
+      "dataset": "sfb_hx",
+      "n_boundaries": 14,
+      "n_missed": 1,
+      "own_count": 10,
+      "annotated_count": 15
+    },
+    {
+      "id": "BHX_0794_lovegamedave",
+      "dataset": "sfb_hx",
+      "n_boundaries": 13,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 14
+    },
+    {
+      "id": "BHX_0797_loveisgone",
+      "dataset": "sfb_hx",
+      "n_boundaries": 14,
+      "n_missed": 2,
+      "own_count": 21,
+      "annotated_count": 15
+    },
+    {
+      "id": "BHX_0798_lovelikethis",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 3,
+      "own_count": 13,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0799_lovesexmagic",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 0,
+      "own_count": 11,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0800_lovesexmagicjason",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 0,
+      "own_count": 13,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0807_makemebetter",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 0,
+      "own_count": 11,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0811_miami2ibiza",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 2,
+      "own_count": 16,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0824_mylifewouldsuckwithoutyous",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 0,
+      "own_count": 15,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0827_needyounow",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 11,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0829_nevertoolate",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 0,
+      "own_count": 13,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0833_northshore",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 8,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0835_notetogod",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 0,
+      "own_count": 14,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0838_nowimallmessedup",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 18,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0851_openurmind",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 15,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0853_outonthetown",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 13,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0858_peoplearepeople",
+      "dataset": "sfb_hx",
+      "n_boundaries": 13,
+      "n_missed": 0,
+      "own_count": 12,
+      "annotated_count": 14
+    },
+    {
+      "id": "BHX_0860_pieceofme",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 2,
+      "own_count": 12,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0864_pleasedontleavememain",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0866_pokerfacedave",
+      "dataset": "sfb_hx",
+      "n_boundaries": 17,
+      "n_missed": 3,
+      "own_count": 28,
+      "annotated_count": 18
+    },
+    {
+      "id": "BHX_0873_readyornot",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 1,
+      "own_count": 9,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0886_rudeboy",
+      "dataset": "sfb_hx",
+      "n_boundaries": 12,
+      "n_missed": 0,
+      "own_count": 9,
+      "annotated_count": 13
+    },
+    {
+      "id": "BHX_0891_savetheworld",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0898_sexyback",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 3,
+      "own_count": 13,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0899_sexycani",
+      "dataset": "sfb_hx",
+      "n_boundaries": 14,
+      "n_missed": 2,
+      "own_count": 9,
+      "annotated_count": 15
+    },
+    {
+      "id": "BHX_0904_shewolf",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 0,
+      "own_count": 11,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0910_solo",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0911_someday",
+      "dataset": "sfb_hx",
+      "n_boundaries": 13,
+      "n_missed": 1,
+      "own_count": 8,
+      "annotated_count": 14
+    },
+    {
+      "id": "BHX_0913_somuchlove",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 1,
+      "own_count": 22,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0916_sowhat",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 0,
+      "own_count": 13,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0922_suffocate",
+      "dataset": "sfb_hx",
+      "n_boundaries": 12,
+      "n_missed": 0,
+      "own_count": 13,
+      "annotated_count": 13
+    },
+    {
+      "id": "BHX_0923_sunandmoon",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 1,
+      "own_count": 25,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0928_takeabow",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 3,
+      "own_count": 25,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0930_takeyourtime",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 4,
+      "own_count": 15,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0931_takeyouthere",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 2,
+      "own_count": 15,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0932_tattoo",
+      "dataset": "sfb_hx",
+      "n_boundaries": 7,
+      "n_missed": 0,
+      "own_count": 9,
+      "annotated_count": 8
+    },
+    {
+      "id": "BHX_0934_teenagedreamkaskade",
+      "dataset": "sfb_hx",
+      "n_boundaries": 15,
+      "n_missed": 0,
+      "own_count": 19,
+      "annotated_count": 16
+    },
+    {
+      "id": "BHX_0939_thecure",
+      "dataset": "sfb_hx",
+      "n_boundaries": 13,
+      "n_missed": 2,
+      "own_count": 14,
+      "annotated_count": 14
+    },
+    {
+      "id": "BHX_0940_thehousethatbuiltme",
+      "dataset": "sfb_hx",
+      "n_boundaries": 12,
+      "n_missed": 2,
+      "own_count": 14,
+      "annotated_count": 13
+    },
+    {
+      "id": "BHX_0941_theocean",
+      "dataset": "sfb_hx",
+      "n_boundaries": 14,
+      "n_missed": 1,
+      "own_count": 9,
+      "annotated_count": 15
+    },
+    {
+      "id": "BHX_0945_thewayiareradio",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 0,
+      "own_count": 11,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0959_turnthisclubaround",
+      "dataset": "sfb_hx",
+      "n_boundaries": 9,
+      "n_missed": 2,
+      "own_count": 18,
+      "annotated_count": 10
+    },
+    {
+      "id": "BHX_0961_unfaithfulfemme",
+      "dataset": "sfb_hx",
+      "n_boundaries": 12,
+      "n_missed": 1,
+      "own_count": 14,
+      "annotated_count": 13
+    },
+    {
+      "id": "BHX_0965_wakingupinvegascalvin",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 2,
+      "own_count": 17,
+      "annotated_count": 12
+    },
+    {
+      "id": "BHX_0974_whateveryoulike",
+      "dataset": "sfb_hx",
+      "n_boundaries": 16,
+      "n_missed": 1,
+      "own_count": 17,
+      "annotated_count": 17
+    },
+    {
+      "id": "BHX_0977_wheelsnow",
+      "dataset": "sfb_hx",
+      "n_boundaries": 8,
+      "n_missed": 1,
+      "own_count": 15,
+      "annotated_count": 9
+    },
+    {
+      "id": "BHX_0979_whenlovetakesover",
+      "dataset": "sfb_hx",
+      "n_boundaries": 10,
+      "n_missed": 1,
+      "own_count": 13,
+      "annotated_count": 11
+    },
+    {
+      "id": "BHX_0981_whenyouregone",
+      "dataset": "sfb_hx",
+      "n_boundaries": 13,
+      "n_missed": 2,
+      "own_count": 16,
+      "annotated_count": 14
+    },
+    {
+      "id": "BHX_1000_yourloveismydrug",
+      "dataset": "sfb_hx",
+      "n_boundaries": 11,
+      "n_missed": 0,
+      "own_count": 12,
+      "annotated_count": 12
+    }
+  ]
+}

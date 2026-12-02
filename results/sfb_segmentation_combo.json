@@ -1,0 +1,96 @@
+{
+  "settings": {
+    "manifest": "data/msa/songformbench_manifest.json",
+    "limit": 0,
+    "frame_rate": 2.0,
+    "kernels": "24,32",
+    "tolerances": "0.5,3",
+    "features": "embedding",
+    "audio_dir": "",
+    "form_aware_weights": "",
+    "form_aware_kernel": 24,
+    "min_len_s": 3.0,
+    "songformer_dir": "/storage/ssd1/richtsai1103/form-adherence-research/cache/songformer",
+    "songformer_min_gap_s": 3.0,
+    "songformer_silence_mask": true,
+    "combine_foote": "0.25,0.5",
+    "combine_kernel": 24,
+    "collapse_repeats": false,
+    "save_json": "results/sfb_segmentation_combo.json"
+  },
+  "n_songs": 287,
+  "results": {
+    "foote k=24 [embedding]": {
+      "f": {
+        "0.5": 0.3943290682581521,
+        "3.0": 0.6568833551386328
+      },
+      "median_dev_s": 1.5,
+      "fallback_rate": 0.05226480836236934
+    },
+    "foote k=32 [embedding]": {
+      "f": {
+        "0.5": 0.295056876010965,
+        "3.0": 0.5764657679548026
+      },
+      "median_dev_s": 2.5,
+      "fallback_rate": 0.3797909407665505
+    },
+    "songformer (own count)": {
+      "f": {
+        "0.5": 0.6838008926017338,
+        "3.0": 0.8065758919380456
+      },
+      "median_dev_s": 0.21810872434897277,
+      "fallback_rate": 0.0
+    },
+    "songformer peaks (count from form)": {
+      "f": {
+        "0.5": 0.7937756380623772,
+        "3.0": 0.8648277836917927
+      },
+      "median_dev_s": 0.0,
+      "fallback_rate": 0.0
+    },
+    "songformer peaks, native 8.3 fps": {
+      "f": {
+        "0.5": 0.740148482213967,
+        "3.0": 0.8638335205024076
+      },
+      "median_dev_s": 0.20328813152525527,
+      "fallback_rate": 0.0
+    },
+    "sf+foote 0.25 peaks": {
+      "f": {
+        "0.5": 0.7800654530389107,
+        "3.0": 0.8472933160983992
+      },
+      "median_dev_s": 0.0,
+      "fallback_rate": 0.0
+    },
+    "sf+foote 0.5 peaks": {
+      "f": {
+        "0.5": 0.7340190798020272,
+        "3.0": 0.7975473275329804
+      },
+      "median_dev_s": 0.0,
+      "fallback_rate": 0.0
+    },
+    "equal cuts": {
+      "f": {
+        "0.5": 0.09023587034449916,
+        "3.0": 0.3531894812049557
+      },
+      "median_dev_s": 5.0,
+      "fallback_rate": 0.0
+    },
+    "random cuts": {
+      "f": {
+        "0.5": 0.06675223692581245,
+        "3.0": 0.2635621387818303
+      },
+      "median_dev_s": 7.8125,
+      "fallback_rate": 0.0
+    }
+  }
+}

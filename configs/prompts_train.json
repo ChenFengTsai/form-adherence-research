@@ -1,0 +1,452 @@
+[
+ {
+  "target_form": "ABA",
+  "genre": "pop upbeat female bright vocal synthesizer",
+  "lyrics": {
+   "A": [
+    "Boats come in when the sky turns gold\nNets are heavy and the wind is cold\nI wait on the pier with my coat pulled tight\nCounting the lamps as they flicker bright",
+    "Gulls are circling the fishing fleet\nSalt is drying on the cobbled street\nSomebody's singing an old sea song\nThe tide is turning and the night is long"
+   ],
+   "B": "Harbor lights, carry me home\nThrough the dark and over the foam\nHarbor lights, shining for me\nGuide me in from the restless sea"
+  },
+  "song": "harbor lights"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "indie pop dreamy female airy vocal guitar",
+  "lyrics": {
+   "A": [
+    "Boats come in when the sky turns gold\nNets are heavy and the wind is cold\nI wait on the pier with my coat pulled tight\nCounting the lamps as they flicker bright",
+    "Gulls are circling the fishing fleet\nSalt is drying on the cobbled street\nSomebody's singing an old sea song\nThe tide is turning and the night is long"
+   ],
+   "B": "Harbor lights, carry me home\nThrough the dark and over the foam\nHarbor lights, shining for me\nGuide me in from the restless sea"
+  },
+  "song": "harbor lights"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "pop upbeat female bright vocal synthesizer",
+  "lyrics": {
+   "A": [
+    "Boats come in when the sky turns gold\nNets are heavy and the wind is cold\nI wait on the pier with my coat pulled tight\nCounting the lamps as they flicker bright",
+    "Gulls are circling the fishing fleet\nSalt is drying on the cobbled street\nSomebody's singing an old sea song\nThe tide is turning and the night is long",
+    "Winter's coming and the ropes are worn\nThe sails are mended where the wind has torn\nBut every evening when the work is through\nI find the harbor and I think of you"
+   ],
+   "B": "Harbor lights, carry me home\nThrough the dark and over the foam\nHarbor lights, shining for me\nGuide me in from the restless sea"
+  },
+  "song": "harbor lights"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "indie pop dreamy female airy vocal guitar",
+  "lyrics": {
+   "A": [
+    "Boats come in when the sky turns gold\nNets are heavy and the wind is cold\nI wait on the pier with my coat pulled tight\nCounting the lamps as they flicker bright",
+    "Gulls are circling the fishing fleet\nSalt is drying on the cobbled street\nSomebody's singing an old sea song\nThe tide is turning and the night is long"
+   ],
+   "B": "Harbor lights, carry me home\nThrough the dark and over the foam\nHarbor lights, shining for me\nGuide me in from the restless sea",
+   "C": "And if the storm should take the shore\nI'll build the pier again once more\nNo wave can wash this love away\nI'll be waiting here at the end of day"
+  },
+  "song": "harbor lights"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "punk rock fast male raw vocal distorted guitar",
+  "lyrics": {
+   "A": [
+    "Folded notes in the back of class\nThrowing dreams through the window glass\nTeacher's talking but I'm miles away\nPlanning the life that starts someday",
+    "Bus stop rain and a borrowed coat\nEvery wall has a word I wrote\nThey say slow down, they say wait your turn\nBut paper burns and I want to learn"
+   ],
+   "B": "Paper planes, flying high\nWriting our names across the sky\nPaper planes, let them go\nWhere they land we'll never know"
+  },
+  "song": "paper planes"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "rock energetic male powerful vocal electric guitar drums",
+  "lyrics": {
+   "A": [
+    "Folded notes in the back of class\nThrowing dreams through the window glass\nTeacher's talking but I'm miles away\nPlanning the life that starts someday",
+    "Bus stop rain and a borrowed coat\nEvery wall has a word I wrote\nThey say slow down, they say wait your turn\nBut paper burns and I want to learn"
+   ],
+   "B": "Paper planes, flying high\nWriting our names across the sky\nPaper planes, let them go\nWhere they land we'll never know"
+  },
+  "song": "paper planes"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "punk rock fast male raw vocal distorted guitar",
+  "lyrics": {
+   "A": [
+    "Folded notes in the back of class\nThrowing dreams through the window glass\nTeacher's talking but I'm miles away\nPlanning the life that starts someday",
+    "Bus stop rain and a borrowed coat\nEvery wall has a word I wrote\nThey say slow down, they say wait your turn\nBut paper burns and I want to learn",
+    "Ten years later and I'm still the same\nStill scribbling plans in the margin's frame\nThe world got bigger but the sky's still wide\nI keep a paper plane folded inside"
+   ],
+   "B": "Paper planes, flying high\nWriting our names across the sky\nPaper planes, let them go\nWhere they land we'll never know"
+  },
+  "song": "paper planes"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "rock energetic male powerful vocal electric guitar drums",
+  "lyrics": {
+   "A": [
+    "Folded notes in the back of class\nThrowing dreams through the window glass\nTeacher's talking but I'm miles away\nPlanning the life that starts someday",
+    "Bus stop rain and a borrowed coat\nEvery wall has a word I wrote\nThey say slow down, they say wait your turn\nBut paper burns and I want to learn"
+   ],
+   "B": "Paper planes, flying high\nWriting our names across the sky\nPaper planes, let them go\nWhere they land we'll never know",
+   "C": "One more fold, one more try\nOne more reason not to say goodbye\nThrow it hard into the wind\nWatch the whole thing start again"
+  },
+  "song": "paper planes"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "folk acoustic male warm vocal guitar",
+  "lyrics": {
+   "A": [
+    "Grandma hums by the kitchen stove\nOnions frying and a loaf of bread\nThe radio plays the songs she knows\nThe ones she sang before she wed",
+    "Sunday mornings and the windows wide\nFlour on the table, sugar on the side\nShe taps her foot on the wooden floor\nThe same old rhythm from the year before"
+   ],
+   "B": "Kitchen radio, play it low\nAll the songs from long ago\nKitchen radio, don't you stop\nSinging from the counter top"
+  },
+  "song": "kitchen radio"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "country acoustic female warm vocal fiddle banjo",
+  "lyrics": {
+   "A": [
+    "Grandma hums by the kitchen stove\nOnions frying and a loaf of bread\nThe radio plays the songs she knows\nThe ones she sang before she wed",
+    "Sunday mornings and the windows wide\nFlour on the table, sugar on the side\nShe taps her foot on the wooden floor\nThe same old rhythm from the year before"
+   ],
+   "B": "Kitchen radio, play it low\nAll the songs from long ago\nKitchen radio, don't you stop\nSinging from the counter top"
+  },
+  "song": "kitchen radio"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "folk acoustic male warm vocal guitar",
+  "lyrics": {
+   "A": [
+    "Grandma hums by the kitchen stove\nOnions frying and a loaf of bread\nThe radio plays the songs she knows\nThe ones she sang before she wed",
+    "Sunday mornings and the windows wide\nFlour on the table, sugar on the side\nShe taps her foot on the wooden floor\nThe same old rhythm from the year before",
+    "Now the kitchen's quiet but I still hear\nThat crackling station coming clear\nI turn the dial when I'm on my own\nAnd find the songs that bring me home"
+   ],
+   "B": "Kitchen radio, play it low\nAll the songs from long ago\nKitchen radio, don't you stop\nSinging from the counter top"
+  },
+  "song": "kitchen radio"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "country acoustic female warm vocal fiddle banjo",
+  "lyrics": {
+   "A": [
+    "Grandma hums by the kitchen stove\nOnions frying and a loaf of bread\nThe radio plays the songs she knows\nThe ones she sang before she wed",
+    "Sunday mornings and the windows wide\nFlour on the table, sugar on the side\nShe taps her foot on the wooden floor\nThe same old rhythm from the year before"
+   ],
+   "B": "Kitchen radio, play it low\nAll the songs from long ago\nKitchen radio, don't you stop\nSinging from the counter top",
+   "C": "Static fades and the signal's thin\nBut the melody still finds its way in\nSome songs never really end\nThey just wait to start again"
+  },
+  "song": "kitchen radio"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "synthwave retro male smooth vocal synthesizer drum machine",
+  "lyrics": {
+   "A": [
+    "City sleeping under purple skies\nTaxi windows full of tired eyes\nI walk alone on the shining street\nWith the bass line pulsing under my feet",
+    "Every billboard says another name\nEvery stranger looks a little the same\nBut in the crowd there's a face I know\nDancing slowly in the afterglow"
+   ],
+   "B": "Neon rain, falling down\nPainting colors on the town\nNeon rain, wash me clean\nIn the glow of the city's dream"
+  },
+  "song": "neon rain"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "electronic dance energetic female powerful vocal synthesizer bass",
+  "lyrics": {
+   "A": [
+    "City sleeping under purple skies\nTaxi windows full of tired eyes\nI walk alone on the shining street\nWith the bass line pulsing under my feet",
+    "Every billboard says another name\nEvery stranger looks a little the same\nBut in the crowd there's a face I know\nDancing slowly in the afterglow"
+   ],
+   "B": "Neon rain, falling down\nPainting colors on the town\nNeon rain, wash me clean\nIn the glow of the city's dream"
+  },
+  "song": "neon rain"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "synthwave retro male smooth vocal synthesizer drum machine",
+  "lyrics": {
+   "A": [
+    "City sleeping under purple skies\nTaxi windows full of tired eyes\nI walk alone on the shining street\nWith the bass line pulsing under my feet",
+    "Every billboard says another name\nEvery stranger looks a little the same\nBut in the crowd there's a face I know\nDancing slowly in the afterglow",
+    "Morning's coming and the lights go pale\nThe music's fading like an ending tale\nBut I can still feel the rhythm stay\nIt won't let go till the break of day"
+   ],
+   "B": "Neon rain, falling down\nPainting colors on the town\nNeon rain, wash me clean\nIn the glow of the city's dream"
+  },
+  "song": "neon rain"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "electronic dance energetic female powerful vocal synthesizer bass",
+  "lyrics": {
+   "A": [
+    "City sleeping under purple skies\nTaxi windows full of tired eyes\nI walk alone on the shining street\nWith the bass line pulsing under my feet",
+    "Every billboard says another name\nEvery stranger looks a little the same\nBut in the crowd there's a face I know\nDancing slowly in the afterglow"
+   ],
+   "B": "Neon rain, falling down\nPainting colors on the town\nNeon rain, wash me clean\nIn the glow of the city's dream",
+   "C": "Turn it up, turn it loud\nLose yourself inside the crowd\nNothing here is meant to last\nSo hold on tight and hold on fast"
+  },
+  "song": "neon rain"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "country acoustic male deep vocal guitar harmonica",
+  "lyrics": {
+   "A": [
+    "Gravel crunching under worn out tires\nPine trees standing like a choir\nThe map is folded on the passenger seat\nThe engine hums a steady beat",
+    "Stopped for coffee in a one horse town\nThe waitress smiled and I sat down\nShe said the pass is closed till spring\nI said I'm not afraid of anything"
+   ],
+   "B": "Mountain road, take me higher\nPast the clouds and the burning fire\nMountain road, wind and stone\nI was born to be alone"
+  },
+  "song": "mountain road"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "folk rock male raspy vocal acoustic guitar drums",
+  "lyrics": {
+   "A": [
+    "Gravel crunching under worn out tires\nPine trees standing like a choir\nThe map is folded on the passenger seat\nThe engine hums a steady beat",
+    "Stopped for coffee in a one horse town\nThe waitress smiled and I sat down\nShe said the pass is closed till spring\nI said I'm not afraid of anything"
+   ],
+   "B": "Mountain road, take me higher\nPast the clouds and the burning fire\nMountain road, wind and stone\nI was born to be alone"
+  },
+  "song": "mountain road"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "country acoustic male deep vocal guitar harmonica",
+  "lyrics": {
+   "A": [
+    "Gravel crunching under worn out tires\nPine trees standing like a choir\nThe map is folded on the passenger seat\nThe engine hums a steady beat",
+    "Stopped for coffee in a one horse town\nThe waitress smiled and I sat down\nShe said the pass is closed till spring\nI said I'm not afraid of anything",
+    "Snow is melting on the eastern side\nThe river's running fast and wide\nI've come this far and I won't turn back\nThere's nothing behind me but an empty track"
+   ],
+   "B": "Mountain road, take me higher\nPast the clouds and the burning fire\nMountain road, wind and stone\nI was born to be alone"
+  },
+  "song": "mountain road"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "folk rock male raspy vocal acoustic guitar drums",
+  "lyrics": {
+   "A": [
+    "Gravel crunching under worn out tires\nPine trees standing like a choir\nThe map is folded on the passenger seat\nThe engine hums a steady beat",
+    "Stopped for coffee in a one horse town\nThe waitress smiled and I sat down\nShe said the pass is closed till spring\nI said I'm not afraid of anything"
+   ],
+   "B": "Mountain road, take me higher\nPast the clouds and the burning fire\nMountain road, wind and stone\nI was born to be alone",
+   "C": "Some men stay where the fields are green\nSome men chase what they've never seen\nI'll keep driving till the road runs out\nThat's what living is all about"
+  },
+  "song": "mountain road"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "indie rock upbeat male bright vocal electric guitar",
+  "lyrics": {
+   "A": [
+    "Garage door open and the amps too loud\nNeighbors shouting but we feel so proud\nThree chords only and a borrowed snare\nWe played like nobody was standing there",
+    "Fireworks sparking on the fourth of July\nBikes on the hill as the trains go by\nWe made a promise underneath the stars\nThat we would always have our old guitars"
+   ],
+   "B": "Summer static, turn it on\nPlay it till the night is gone\nSummer static, loud and free\nThat's the sound of you and me"
+  },
+  "song": "summer static"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "pop punk energetic female bright vocal guitar drums",
+  "lyrics": {
+   "A": [
+    "Garage door open and the amps too loud\nNeighbors shouting but we feel so proud\nThree chords only and a borrowed snare\nWe played like nobody was standing there",
+    "Fireworks sparking on the fourth of July\nBikes on the hill as the trains go by\nWe made a promise underneath the stars\nThat we would always have our old guitars"
+   ],
+   "B": "Summer static, turn it on\nPlay it till the night is gone\nSummer static, loud and free\nThat's the sound of you and me"
+  },
+  "song": "summer static"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "indie rock upbeat male bright vocal electric guitar",
+  "lyrics": {
+   "A": [
+    "Garage door open and the amps too loud\nNeighbors shouting but we feel so proud\nThree chords only and a borrowed snare\nWe played like nobody was standing there",
+    "Fireworks sparking on the fourth of July\nBikes on the hill as the trains go by\nWe made a promise underneath the stars\nThat we would always have our old guitars",
+    "Now we're scattered in a dozen towns\nWith grown up jobs and grown up frowns\nBut when that song comes on the radio\nWe're seventeen and we're ready to go"
+   ],
+   "B": "Summer static, turn it on\nPlay it till the night is gone\nSummer static, loud and free\nThat's the sound of you and me"
+  },
+  "song": "summer static"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "pop punk energetic female bright vocal guitar drums",
+  "lyrics": {
+   "A": [
+    "Garage door open and the amps too loud\nNeighbors shouting but we feel so proud\nThree chords only and a borrowed snare\nWe played like nobody was standing there",
+    "Fireworks sparking on the fourth of July\nBikes on the hill as the trains go by\nWe made a promise underneath the stars\nThat we would always have our old guitars"
+   ],
+   "B": "Summer static, turn it on\nPlay it till the night is gone\nSummer static, loud and free\nThat's the sound of you and me",
+   "C": "Count it in, one two three four\nWe don't care who's keeping score\nPlug it in and let it ring\nThis is the summer we learned to sing"
+  },
+  "song": "summer static"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "ambient folk male gentle vocal piano strings",
+  "lyrics": {
+   "A": [
+    "Willow branches touching the water's face\nMorning mist in a quiet place\nI used to come here when the world was small\nAnd listen to the river's call",
+    "Stones are smooth from a thousand years\nThe water carries all our fears\nI drop a leaf and I watch it ride\nAll the way to the other side"
+   ],
+   "B": "Silver river, running slow\nTell me where the waters go\nSilver river, gentle and deep\nSing the valley back to sleep"
+  },
+  "song": "silver river"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "folk acoustic female soft vocal guitar flute",
+  "lyrics": {
+   "A": [
+    "Willow branches touching the water's face\nMorning mist in a quiet place\nI used to come here when the world was small\nAnd listen to the river's call",
+    "Stones are smooth from a thousand years\nThe water carries all our fears\nI drop a leaf and I watch it ride\nAll the way to the other side"
+   ],
+   "B": "Silver river, running slow\nTell me where the waters go\nSilver river, gentle and deep\nSing the valley back to sleep"
+  },
+  "song": "silver river"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "ambient folk male gentle vocal piano strings",
+  "lyrics": {
+   "A": [
+    "Willow branches touching the water's face\nMorning mist in a quiet place\nI used to come here when the world was small\nAnd listen to the river's call",
+    "Stones are smooth from a thousand years\nThe water carries all our fears\nI drop a leaf and I watch it ride\nAll the way to the other side",
+    "Children playing where my father stood\nSkipping pebbles like I knew they would\nThe river's older than the oldest song\nAnd it will be here when we're all gone"
+   ],
+   "B": "Silver river, running slow\nTell me where the waters go\nSilver river, gentle and deep\nSing the valley back to sleep"
+  },
+  "song": "silver river"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "folk acoustic female soft vocal guitar flute",
+  "lyrics": {
+   "A": [
+    "Willow branches touching the water's face\nMorning mist in a quiet place\nI used to come here when the world was small\nAnd listen to the river's call",
+    "Stones are smooth from a thousand years\nThe water carries all our fears\nI drop a leaf and I watch it ride\nAll the way to the other side"
+   ],
+   "B": "Silver river, running slow\nTell me where the waters go\nSilver river, gentle and deep\nSing the valley back to sleep",
+   "C": "Time moves on like the current does\nWashing away the way it was\nBut every drop comes back as rain\nAnd finds the river once again"
+  },
+  "song": "silver river"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "folk pop warm male gentle vocal acoustic guitar",
+  "lyrics": {
+   "A": [
+    "Paper lanterns floating on the lake\nEvery light a wish we hope to make\nYour hand is cold so I hold it tight\nAs the sky fills up with golden light",
+    "Grandpa tells us how it used to be\nCandles glowing on the old pine tree\nThe songs he sang when he was young\nStill sweet and simple on his tongue"
+   ],
+   "B": "Light it up, let it rise\nPaper lanterns in our eyes\nLight it up, make a wish\nNothing's ever felt like this"
+  },
+  "song": "lantern festival"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "pop cheerful female sweet vocal piano strings",
+  "lyrics": {
+   "A": [
+    "Paper lanterns floating on the lake\nEvery light a wish we hope to make\nYour hand is cold so I hold it tight\nAs the sky fills up with golden light",
+    "Grandpa tells us how it used to be\nCandles glowing on the old pine tree\nThe songs he sang when he was young\nStill sweet and simple on his tongue"
+   ],
+   "B": "Light it up, let it rise\nPaper lanterns in our eyes\nLight it up, make a wish\nNothing's ever felt like this"
+  },
+  "song": "lantern festival"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "folk pop warm male gentle vocal acoustic guitar",
+  "lyrics": {
+   "A": [
+    "Paper lanterns floating on the lake\nEvery light a wish we hope to make\nYour hand is cold so I hold it tight\nAs the sky fills up with golden light",
+    "Grandpa tells us how it used to be\nCandles glowing on the old pine tree\nThe songs he sang when he was young\nStill sweet and simple on his tongue",
+    "When the last lantern drifts away\nAnd the night gives way to the light of day\nI'll keep this moment in my chest\nThe night I loved this world the best"
+   ],
+   "B": "Light it up, let it rise\nPaper lanterns in our eyes\nLight it up, make a wish\nNothing's ever felt like this"
+  },
+  "song": "lantern festival"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "pop cheerful female sweet vocal piano strings",
+  "lyrics": {
+   "A": [
+    "Paper lanterns floating on the lake\nEvery light a wish we hope to make\nYour hand is cold so I hold it tight\nAs the sky fills up with golden light",
+    "Grandpa tells us how it used to be\nCandles glowing on the old pine tree\nThe songs he sang when he was young\nStill sweet and simple on his tongue"
+   ],
+   "B": "Light it up, let it rise\nPaper lanterns in our eyes\nLight it up, make a wish\nNothing's ever felt like this",
+   "C": "Close your eyes and count to ten\nWe will meet right here again\nEvery year when the lanterns glow\nWe'll remember long ago"
+  },
+  "song": "lantern festival"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "metal heavy male aggressive vocal distorted guitar drums",
+  "lyrics": {
+   "A": [
+    "Factory whistle at the break of day\nHammers ringing and the skies are grey\nMy father worked here and his father too\nNow it's my turn to see it through",
+    "Sparks are flying from the furnace door\nSweat is dripping on the concrete floor\nThey say the mill will be closing soon\nWe'll keep working till the afternoon"
+   ],
+   "B": "Iron and smoke, fire and steel\nThis is the life that we know is real\nIron and smoke, we won't break\nForged in the fire for the town's sake"
+  },
+  "song": "iron and smoke"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "hard rock energetic male powerful vocal electric guitar bass",
+  "lyrics": {
+   "A": [
+    "Factory whistle at the break of day\nHammers ringing and the skies are grey\nMy father worked here and his father too\nNow it's my turn to see it through",
+    "Sparks are flying from the furnace door\nSweat is dripping on the concrete floor\nThey say the mill will be closing soon\nWe'll keep working till the afternoon"
+   ],
+   "B": "Iron and smoke, fire and steel\nThis is the life that we know is real\nIron and smoke, we won't break\nForged in the fire for the town's sake"
+  },
+  "song": "iron and smoke"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "metal heavy male aggressive vocal distorted guitar drums",
+  "lyrics": {
+   "A": [
+    "Factory whistle at the break of day\nHammers ringing and the skies are grey\nMy father worked here and his father too\nNow it's my turn to see it through",
+    "Sparks are flying from the furnace door\nSweat is dripping on the concrete floor\nThey say the mill will be closing soon\nWe'll keep working till the afternoon",
+    "Gates are locked and the chimneys cold\nThe stories now are all we hold\nBut in my hands I still feel the weight\nOf every beam that we used to make"
+   ],
+   "B": "Iron and smoke, fire and steel\nThis is the life that we know is real\nIron and smoke, we won't break\nForged in the fire for the town's sake"
+  },
+  "song": "iron and smoke"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "hard rock energetic male powerful vocal electric guitar bass",
+  "lyrics": {
+   "A": [
+    "Factory whistle at the break of day\nHammers ringing and the skies are grey\nMy father worked here and his father too\nNow it's my turn to see it through",
+    "Sparks are flying from the furnace door\nSweat is dripping on the concrete floor\nThey say the mill will be closing soon\nWe'll keep working till the afternoon"
+   ],
+   "B": "Iron and smoke, fire and steel\nThis is the life that we know is real\nIron and smoke, we won't break\nForged in the fire for the town's sake",
+   "C": "They can take the walls and take the land\nBut they can't take what we built by hand\nStrike the anvil, raise the sound\nWe will never hit the ground"
+  },
+  "song": "iron and smoke"
+ }
+]

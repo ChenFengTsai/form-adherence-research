@@ -108,7 +108,8 @@ def test_cli_generator(tmp_path):
         seen["text"] = open(path).read()
         return np.zeros((1000, 2)), 44100        # stereo on purpose
     gen = CommandLineGenerator(tpl, str(tmp_path / "out"), read_wav=read)
-    song = gen.generate("ABA", {"A": "verse words", "B": "chorus words"}, "pop", seed=7)
+    with pytest.warns(UserWarning, match="segments.json"):   # infer.py not patched
+        song = gen.generate("ABA", {"A": "verse words", "B": "chorus words"}, "pop", seed=7)
     assert song.audio.ndim == 1 and song.sample_rate == 44100
     assert "[verse]\nverse words" in seen["text"] and "[chorus]\nchorus words" in seen["text"]
     assert seen["text"].endswith("|3|7")          # n_segments = len(form), seed passed
@@ -254,3 +255,49 @@ def test_segmentation_hit_rate():
     assert S.hit_rate([10.0, 20.0], [12.0, 20.0], 0.5)[2] == 0.5     # one miss
     assert S.hit_rate([10.0, 10.2], [10.1], 3.0)[:2] == (0.5, 1.0)    # one-to-one
     assert S.hit_rate([], [5.0], 3.0)[2] == 0.0
+
+
+def test_clap_processor_keyword_old_and_new_transformers():
+    """Older transformers call it `audios`, newer `audio`; an unknown keyword is
+    swallowed and the processor says it got neither text nor audio."""
+    from formadherence.integration.embeddings import ClapExtractor
+
+    class T(np.ndarray):
+        def to(self, d):
+            return self
+
+        def reshape(self, *a):
+            return np.asarray(self).reshape(*a).view(T)
+
+        def float(self):
+            return self
+
+        def cpu(self):
+            return self
+
+        def numpy(self):
+            return np.asarray(self)
+
+    fake_torch = type("torch", (), {"Tensor": T})
+
+    class Old:
+        def __call__(self, text=None, audios=None, **kw):
+            if text is None and audios is None:
+                raise ValueError("You have to specify either text or audios. Both cannot be none.")
+            return {"input_features": np.zeros(1).view(T)}
+
+    class New:
+        def __call__(self, text=None, audio=None, **kw):
+            if audio is None:
+                raise ValueError("need audio")
+            return {"input_features": np.zeros(1).view(T)}
+
+    class M:
+        def get_audio_features(self, **k):
+            return np.ones((2, 4)).view(T)
+
+    for proc, kw in ((Old(), "audios"), (New(), "audio")):
+        e = ClapExtractor.__new__(ClapExtractor)
+        e.processor, e.model, e.torch, e.device = proc, M(), fake_torch, "cpu"
+        assert e._embed([np.zeros(10), np.zeros(10)], 48000).shape == (2, 4)
+        assert e._audio_kw == kw

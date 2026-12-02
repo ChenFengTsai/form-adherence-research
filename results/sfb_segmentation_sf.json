@@ -1,0 +1,76 @@
+{
+  "settings": {
+    "manifest": "data/msa/songformbench_manifest.json",
+    "limit": 0,
+    "frame_rate": 2.0,
+    "kernels": "24,32",
+    "tolerances": "0.5,3",
+    "features": "embedding",
+    "audio_dir": "",
+    "form_aware_weights": "",
+    "form_aware_kernel": 24,
+    "min_len_s": 3.0,
+    "songformer_dir": "/storage/ssd1/richtsai1103/form-adherence-research/cache/songformer",
+    "songformer_min_gap_s": 3.0,
+    "save_json": "results/sfb_segmentation_sf.json"
+  },
+  "n_songs": 287,
+  "results": {
+    "foote k=24 [embedding]": {
+      "f": {
+        "0.5": 0.3943290682581521,
+        "3.0": 0.6568833551386328
+      },
+      "median_dev_s": 1.5,
+      "fallback_rate": 0.05226480836236934
+    },
+    "foote k=32 [embedding]": {
+      "f": {
+        "0.5": 0.295056876010965,
+        "3.0": 0.5764657679548026
+      },
+      "median_dev_s": 2.5,
+      "fallback_rate": 0.3797909407665505
+    },
+    "songformer (own count)": {
+      "f": {
+        "0.5": 0.664337864242709,
+        "3.0": 0.7835635387720615
+      },
+      "median_dev_s": 0.21438857554301194,
+      "fallback_rate": 0.0
+    },
+    "songformer peaks (count from form)": {
+      "f": {
+        "0.5": 0.7688875180523059,
+        "3.0": 0.8370882274679159
+      },
+      "median_dev_s": 0.0,
+      "fallback_rate": 0.0
+    },
+    "songformer peaks, native 8.3 fps": {
+      "f": {
+        "0.5": 0.7187000119850089,
+        "3.0": 0.8360939642785308
+      },
+      "median_dev_s": 0.21270850834032728,
+      "fallback_rate": 0.0
+    },
+    "equal cuts": {
+      "f": {
+        "0.5": 0.09023587034449916,
+        "3.0": 0.3531894812049557
+      },
+      "median_dev_s": 5.0,
+      "fallback_rate": 0.0
+    },
+    "random cuts": {
+      "f": {
+        "0.5": 0.06675223692581245,
+        "3.0": 0.2635621387818303
+      },
+      "median_dev_s": 7.8125,
+      "fallback_rate": 0.0
+    }
+  }
+}
