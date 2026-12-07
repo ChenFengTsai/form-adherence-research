@@ -157,7 +157,7 @@ class YuEGenerator(MusicGenerator):
                  gradient_checkpointing: bool = True, attn_implementation: str = "flash_attention_2",
                  work_dir: str = "runs/rollouts", keep_files: bool = False,
                  role_order=None, compute_old_logprobs: bool = True,
-                 stage2_fast: bool = True):
+                 stage2_fast: bool = True, load_decoders: bool = True):
         if decode not in ("final", "recon16k"):
             raise ValueError("decode must be 'final' or 'recon16k'")
         self.repo = os.path.abspath(yue_repo_path)
@@ -182,6 +182,8 @@ class YuEGenerator(MusicGenerator):
         self.role_order = role_order
         self.compute_old_logprobs = compute_old_logprobs
         self.stage2_fast = stage2_fast
+        # False: stage 1 only (offline training on saved tokens; generate() unavailable)
+        self.load_decoders = load_decoders
         self._loaded = False
 
     # -- hook 1: load ---------------------------------------------------
@@ -268,6 +270,10 @@ class YuEGenerator(MusicGenerator):
 
         self.codectool = CodecManipulator("xcodec", 0, 1)
         self.codectool_stage2 = CodecManipulator("xcodec", 0, 8)
+        self._keep_kw = logits_keep_kwarg(self.stage1)
+        if not self.load_decoders:
+            self._loaded = True
+            return
         mc = OmegaConf.load(self._p("xcodec_mini_infer", "final_ckpt", "config.yaml"))
         import models.soundstream_hubert_new as ssmod
         codec = getattr(ssmod, mc.generator.name)(**mc.generator.config)
@@ -676,6 +682,31 @@ class YuEGenerator(MusicGenerator):
             return 0.0
         d = self.reference_logprobs(song) - song.token_logprobs.to(self.device)
         return float((self.torch.exp(d) - d - 1).mean())
+
+    def logprob_backward(self, song: GeneratedSong, weight: float, scale: float = 1.0,
+                         normalize: bool = True) -> float:
+        """Back-propagate  weight * (mean, or sum if normalize=False, of the
+        sampled tokens' log-probs)  one section at a time. weight -1 = SFT on
+        this song (raise its likelihood); DPO passes +/- its coefficient.
+        Returns the mean log-prob (before the update)."""
+        self._lazy_load()
+        torch = self.torch
+        ids = torch.as_tensor(song.token_ids, device=self.device)
+        mask = song.meta["yue_action_mask"]
+        n_total = int(np.asarray(mask).sum()) if normalize else 1
+        m = self.stage1
+        was = m.training
+        m.train(bool(self.gradient_checkpointing and self.lora))
+        tot, n = 0.0, 0
+        try:
+            for s in song.meta["yue_spans"]:
+                lp = self._span_logprobs(m, ids, s, mask, with_grad=True)
+                ((weight * lp.sum() / n_total) * scale).backward()
+                tot += float(lp.detach().sum())
+                n += lp.numel()
+        finally:
+            m.train(was)
+        return tot / max(1, n)
 
     def grpo_backward(self, song: GeneratedSong, advantage: float, clip_ratio: float,
                       kl_coeff: float, scale: float = 1.0, ref_model="reference") -> float:

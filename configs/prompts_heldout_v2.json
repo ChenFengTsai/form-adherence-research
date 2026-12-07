@@ -1,0 +1,652 @@
+[
+ {
+  "target_form": "ABA",
+  "genre": "soul emotional female powerful vocal piano organ",
+  "lyrics": {
+   "A": [
+    "I kept the letters in a wooden box\nThe kind you open when the evening stops\nYour words are fading but I read them still\nAnd I don't know if I ever will",
+    "The house is quiet and the clocks are slow\nI leave the light on so the shadows go\nI tell myself that I am doing fine\nBut I still set the table for two at nine"
+   ],
+   "B": "Glass heart, handle with care\nYou held it once and left it there\nGlass heart, clear and thin\nYou can see the cracks within"
+  },
+  "song": "glass heart"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "ballad piano female soft vocal strings",
+  "lyrics": {
+   "A": [
+    "I kept the letters in a wooden box\nThe kind you open when the evening stops\nYour words are fading but I read them still\nAnd I don't know if I ever will",
+    "The house is quiet and the clocks are slow\nI leave the light on so the shadows go\nI tell myself that I am doing fine\nBut I still set the table for two at nine"
+   ],
+   "B": "Glass heart, handle with care\nYou held it once and left it there\nGlass heart, clear and thin\nYou can see the cracks within"
+  },
+  "song": "glass heart"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "soul emotional female powerful vocal piano organ",
+  "lyrics": {
+   "A": [
+    "I kept the letters in a wooden box\nThe kind you open when the evening stops\nYour words are fading but I read them still\nAnd I don't know if I ever will",
+    "The house is quiet and the clocks are slow\nI leave the light on so the shadows go\nI tell myself that I am doing fine\nBut I still set the table for two at nine",
+    "Maybe someday when the winter ends\nI'll learn to laugh with my oldest friends\nI'll put the letters on a higher shelf\nAnd learn to love the one I call myself"
+   ],
+   "B": "Glass heart, handle with care\nYou held it once and left it there\nGlass heart, clear and thin\nYou can see the cracks within"
+  },
+  "song": "glass heart"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "ballad piano female soft vocal strings",
+  "lyrics": {
+   "A": [
+    "I kept the letters in a wooden box\nThe kind you open when the evening stops\nYour words are fading but I read them still\nAnd I don't know if I ever will",
+    "The house is quiet and the clocks are slow\nI leave the light on so the shadows go\nI tell myself that I am doing fine\nBut I still set the table for two at nine"
+   ],
+   "B": "Glass heart, handle with care\nYou held it once and left it there\nGlass heart, clear and thin\nYou can see the cracks within",
+   "C": "Every piece that fell apart\nCatches light like a brand new start\nBroken things can still be bright\nShining softly in the night"
+  },
+  "song": "glass heart"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "blues soulful male raspy vocal electric guitar harmonica",
+  "lyrics": {
+   "A": [
+    "Ticket punched and the platform's bare\nCigarette smoke hanging in the air\nI got a suitcase and a heavy mind\nAnd everything I loved is left behind",
+    "Conductor calling out the stations' names\nLittle towns that all look the same\nThe whistle cries like it knows my pain\nRolling slowly through the falling rain"
+   ],
+   "B": "Midnight train, take me away\nFar from the trouble of yesterday\nMidnight train, rolling on\nI'll be gone before the dawn"
+  },
+  "song": "midnight train"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "jazz smooth female sultry vocal piano saxophone",
+  "lyrics": {
+   "A": [
+    "Ticket punched and the platform's bare\nCigarette smoke hanging in the air\nI got a suitcase and a heavy mind\nAnd everything I loved is left behind",
+    "Conductor calling out the stations' names\nLittle towns that all look the same\nThe whistle cries like it knows my pain\nRolling slowly through the falling rain"
+   ],
+   "B": "Midnight train, take me away\nFar from the trouble of yesterday\nMidnight train, rolling on\nI'll be gone before the dawn"
+  },
+  "song": "midnight train"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "blues soulful male raspy vocal electric guitar harmonica",
+  "lyrics": {
+   "A": [
+    "Ticket punched and the platform's bare\nCigarette smoke hanging in the air\nI got a suitcase and a heavy mind\nAnd everything I loved is left behind",
+    "Conductor calling out the stations' names\nLittle towns that all look the same\nThe whistle cries like it knows my pain\nRolling slowly through the falling rain",
+    "Dawn is breaking over unknown land\nI hold my future in an open hand\nMaybe this time I will find my place\nA brand new city and a kinder face"
+   ],
+   "B": "Midnight train, take me away\nFar from the trouble of yesterday\nMidnight train, rolling on\nI'll be gone before the dawn"
+  },
+  "song": "midnight train"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "jazz smooth female sultry vocal piano saxophone",
+  "lyrics": {
+   "A": [
+    "Ticket punched and the platform's bare\nCigarette smoke hanging in the air\nI got a suitcase and a heavy mind\nAnd everything I loved is left behind",
+    "Conductor calling out the stations' names\nLittle towns that all look the same\nThe whistle cries like it knows my pain\nRolling slowly through the falling rain"
+   ],
+   "B": "Midnight train, take me away\nFar from the trouble of yesterday\nMidnight train, rolling on\nI'll be gone before the dawn",
+   "C": "Steel on steel and the wheels keep turning\nOne more bridge behind me burning\nDon't look back, don't say my name\nI'm already on that midnight train"
+  },
+  "song": "midnight train"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "electronic chill male soft vocal synthesizer piano",
+  "lyrics": {
+   "A": [
+    "Floating high above the quiet earth\nI'm writing words of what this view is worth\nThe oceans shine like a sleeping eye\nAnd I'm just dust in a velvet sky",
+    "Every orbit takes me further still\nFrom the little house upon the hill\nI wonder if you see me passing by\nA tiny light that crosses through the sky"
+   ],
+   "B": "Postcard from the moon\nI'll be coming home soon\nPostcard from the stars\nYou're not as far as you are"
+  },
+  "song": "postcard from the moon"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "dream pop ethereal female airy vocal synthesizer",
+  "lyrics": {
+   "A": [
+    "Floating high above the quiet earth\nI'm writing words of what this view is worth\nThe oceans shine like a sleeping eye\nAnd I'm just dust in a velvet sky",
+    "Every orbit takes me further still\nFrom the little house upon the hill\nI wonder if you see me passing by\nA tiny light that crosses through the sky"
+   ],
+   "B": "Postcard from the moon\nI'll be coming home soon\nPostcard from the stars\nYou're not as far as you are"
+  },
+  "song": "postcard from the moon"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "electronic chill male soft vocal synthesizer piano",
+  "lyrics": {
+   "A": [
+    "Floating high above the quiet earth\nI'm writing words of what this view is worth\nThe oceans shine like a sleeping eye\nAnd I'm just dust in a velvet sky",
+    "Every orbit takes me further still\nFrom the little house upon the hill\nI wonder if you see me passing by\nA tiny light that crosses through the sky",
+    "When I return I'll bring you stones\nAnd tell you how it felt to be alone\nBut in the silence I was never lost\nI counted stars and I counted the cost"
+   ],
+   "B": "Postcard from the moon\nI'll be coming home soon\nPostcard from the stars\nYou're not as far as you are"
+  },
+  "song": "postcard from the moon"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "dream pop ethereal female airy vocal synthesizer",
+  "lyrics": {
+   "A": [
+    "Floating high above the quiet earth\nI'm writing words of what this view is worth\nThe oceans shine like a sleeping eye\nAnd I'm just dust in a velvet sky",
+    "Every orbit takes me further still\nFrom the little house upon the hill\nI wonder if you see me passing by\nA tiny light that crosses through the sky"
+   ],
+   "B": "Postcard from the moon\nI'll be coming home soon\nPostcard from the stars\nYou're not as far as you are",
+   "C": "Gravity can't hold a heart\nThat's been waiting from the start\nThrough the dark and through the cold\nI've got your hand still to hold"
+  },
+  "song": "postcard from the moon"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "folk acoustic male gentle vocal guitar cello",
+  "lyrics": {
+   "A": [
+    "The keeper climbs the winding stair\nSalt and lantern oil in the air\nHe trims the wick and he wipes the glass\nAnd counts the ships as the hours pass",
+    "His letters come on the supply boat\nA pencil sketch and a careful note\nHis daughter writes that the city's loud\nHe reads it twice and he says it proud"
+   ],
+   "B": "Turn the light, turn the light\nSomebody's out on the sea tonight\nTurn the light, keep it burning\nEvery lost ship is returning"
+  },
+  "song": "lighthouse keeper"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "indie folk female soft vocal piano",
+  "lyrics": {
+   "A": [
+    "The keeper climbs the winding stair\nSalt and lantern oil in the air\nHe trims the wick and he wipes the glass\nAnd counts the ships as the hours pass",
+    "His letters come on the supply boat\nA pencil sketch and a careful note\nHis daughter writes that the city's loud\nHe reads it twice and he says it proud"
+   ],
+   "B": "Turn the light, turn the light\nSomebody's out on the sea tonight\nTurn the light, keep it burning\nEvery lost ship is returning"
+  },
+  "song": "lighthouse keeper"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "folk acoustic male gentle vocal guitar cello",
+  "lyrics": {
+   "A": [
+    "The keeper climbs the winding stair\nSalt and lantern oil in the air\nHe trims the wick and he wipes the glass\nAnd counts the ships as the hours pass",
+    "His letters come on the supply boat\nA pencil sketch and a careful note\nHis daughter writes that the city's loud\nHe reads it twice and he says it proud",
+    "They built a light that runs on its own\nNow the tower stands empty and alone\nBut sailors swear on a stormy night\nSomeone is still keeping the light"
+   ],
+   "B": "Turn the light, turn the light\nSomebody's out on the sea tonight\nTurn the light, keep it burning\nEvery lost ship is returning"
+  },
+  "song": "lighthouse keeper"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "indie folk female soft vocal piano",
+  "lyrics": {
+   "A": [
+    "The keeper climbs the winding stair\nSalt and lantern oil in the air\nHe trims the wick and he wipes the glass\nAnd counts the ships as the hours pass",
+    "His letters come on the supply boat\nA pencil sketch and a careful note\nHis daughter writes that the city's loud\nHe reads it twice and he says it proud"
+   ],
+   "B": "Turn the light, turn the light\nSomebody's out on the sea tonight\nTurn the light, keep it burning\nEvery lost ship is returning",
+   "C": "The rocks don't move and the waves don't care\nBut a little flame says someone's there\nHold it high above the foam\nOne small light can bring them home"
+  },
+  "song": "lighthouse keeper"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "rockabilly energetic male vocal upright bass guitar",
+  "lyrics": {
+   "A": [
+    "Neon sign with a letter gone\nCoffee brewing since the break of dawn\nTruckers lined up on the vinyl seats\nTalking weather over eggs and meat",
+    "Waitress named June with a pencil bun\nCalls every stranger her darling son\nShe knows your order before you speak\nPie is fresh every day of the week"
+   ],
+   "B": "Highway diner, open all night\nChrome on the counter shining bright\nHighway diner, come on in\nPull up a stool and let the night begin"
+  },
+  "song": "highway diner"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "country upbeat male twangy vocal guitar pedal steel",
+  "lyrics": {
+   "A": [
+    "Neon sign with a letter gone\nCoffee brewing since the break of dawn\nTruckers lined up on the vinyl seats\nTalking weather over eggs and meat",
+    "Waitress named June with a pencil bun\nCalls every stranger her darling son\nShe knows your order before you speak\nPie is fresh every day of the week"
+   ],
+   "B": "Highway diner, open all night\nChrome on the counter shining bright\nHighway diner, come on in\nPull up a stool and let the night begin"
+  },
+  "song": "highway diner"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "rockabilly energetic male vocal upright bass guitar",
+  "lyrics": {
+   "A": [
+    "Neon sign with a letter gone\nCoffee brewing since the break of dawn\nTruckers lined up on the vinyl seats\nTalking weather over eggs and meat",
+    "Waitress named June with a pencil bun\nCalls every stranger her darling son\nShe knows your order before you speak\nPie is fresh every day of the week",
+    "The interstate moved twenty miles away\nFewer cars stop by every day\nBut June still pours with a steady hand\nFor anyone passing through this land"
+   ],
+   "B": "Highway diner, open all night\nChrome on the counter shining bright\nHighway diner, come on in\nPull up a stool and let the night begin"
+  },
+  "song": "highway diner"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "country upbeat male twangy vocal guitar pedal steel",
+  "lyrics": {
+   "A": [
+    "Neon sign with a letter gone\nCoffee brewing since the break of dawn\nTruckers lined up on the vinyl seats\nTalking weather over eggs and meat",
+    "Waitress named June with a pencil bun\nCalls every stranger her darling son\nShe knows your order before you speak\nPie is fresh every day of the week"
+   ],
+   "B": "Highway diner, open all night\nChrome on the counter shining bright\nHighway diner, come on in\nPull up a stool and let the night begin",
+   "C": "Some folks run and some folks stay\nSome just pass along the way\nBut every road that's long and wide\nNeeds a light on the roadside"
+  },
+  "song": "highway diner"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "synthpop upbeat female bright vocal synthesizer drum machine",
+  "lyrics": {
+   "A": [
+    "I'm circling round in the cold and black\nSending signals but they don't come back\nI see your city in a tiny glow\nA million windows in a row",
+    "Every ninety minutes I pass you by\nA moving star in your evening sky\nYou never notice when you look up there\nA little light in the empty air"
+   ],
+   "B": "Satellite, satellite\nSpinning round you every night\nSatellite, can you hear\nI'm so far and still so near"
+  },
+  "song": "satellite"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "electropop male airy vocal synthesizer bass",
+  "lyrics": {
+   "A": [
+    "I'm circling round in the cold and black\nSending signals but they don't come back\nI see your city in a tiny glow\nA million windows in a row",
+    "Every ninety minutes I pass you by\nA moving star in your evening sky\nYou never notice when you look up there\nA little light in the empty air"
+   ],
+   "B": "Satellite, satellite\nSpinning round you every night\nSatellite, can you hear\nI'm so far and still so near"
+  },
+  "song": "satellite"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "synthpop upbeat female bright vocal synthesizer drum machine",
+  "lyrics": {
+   "A": [
+    "I'm circling round in the cold and black\nSending signals but they don't come back\nI see your city in a tiny glow\nA million windows in a row",
+    "Every ninety minutes I pass you by\nA moving star in your evening sky\nYou never notice when you look up there\nA little light in the empty air",
+    "One day my battery will fade away\nI'll drift off course at the end of day\nBut every message that I tried to send\nWas meant for you until the end"
+   ],
+   "B": "Satellite, satellite\nSpinning round you every night\nSatellite, can you hear\nI'm so far and still so near"
+  },
+  "song": "satellite"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "electropop male airy vocal synthesizer bass",
+  "lyrics": {
+   "A": [
+    "I'm circling round in the cold and black\nSending signals but they don't come back\nI see your city in a tiny glow\nA million windows in a row",
+    "Every ninety minutes I pass you by\nA moving star in your evening sky\nYou never notice when you look up there\nA little light in the empty air"
+   ],
+   "B": "Satellite, satellite\nSpinning round you every night\nSatellite, can you hear\nI'm so far and still so near",
+   "C": "Static on the radio\nWords that you will never know\nStill I call across the space\nJust to see your shining face"
+  },
+  "song": "satellite"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "blues slow male deep vocal piano",
+  "lyrics": {
+   "A": [
+    "There's a piano in the corner room\nCovered up in a dusty gloom\nHalf the keys are out of tune\nBut it still remembers June",
+    "My father played it every night\nUnderneath a yellow light\nHe'd hum along with a crooked smile\nAnd keep on playing for a while"
+   ],
+   "B": "Old piano, play for me\nEvery note a memory\nOld piano, soft and slow\nSing the songs of long ago"
+  },
+  "song": "old piano"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "jazz ballad female smoky vocal piano double bass",
+  "lyrics": {
+   "A": [
+    "There's a piano in the corner room\nCovered up in a dusty gloom\nHalf the keys are out of tune\nBut it still remembers June",
+    "My father played it every night\nUnderneath a yellow light\nHe'd hum along with a crooked smile\nAnd keep on playing for a while"
+   ],
+   "B": "Old piano, play for me\nEvery note a memory\nOld piano, soft and slow\nSing the songs of long ago"
+  },
+  "song": "old piano"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "blues slow male deep vocal piano",
+  "lyrics": {
+   "A": [
+    "There's a piano in the corner room\nCovered up in a dusty gloom\nHalf the keys are out of tune\nBut it still remembers June",
+    "My father played it every night\nUnderneath a yellow light\nHe'd hum along with a crooked smile\nAnd keep on playing for a while",
+    "Now I lift the heavy lid\nPlay the songs the way he did\nMy fingers stumble but I hear\nHis old melody so clear"
+   ],
+   "B": "Old piano, play for me\nEvery note a memory\nOld piano, soft and slow\nSing the songs of long ago"
+  },
+  "song": "old piano"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "jazz ballad female smoky vocal piano double bass",
+  "lyrics": {
+   "A": [
+    "There's a piano in the corner room\nCovered up in a dusty gloom\nHalf the keys are out of tune\nBut it still remembers June",
+    "My father played it every night\nUnderneath a yellow light\nHe'd hum along with a crooked smile\nAnd keep on playing for a while"
+   ],
+   "B": "Old piano, play for me\nEvery note a memory\nOld piano, soft and slow\nSing the songs of long ago",
+   "C": "Wood and wire, felt and bone\nSound of a house that was a home\nEven when the music ends\nThe echo lingers like old friends"
+  },
+  "song": "old piano"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "metal heavy male aggressive vocal distorted guitar double bass drums",
+  "lyrics": {
+   "A": [
+    "Frozen forest under silver light\nShadows moving through the endless night\nHear the howling from the mountain peak\nThe hunger rising and the cold is bleak",
+    "The village bolting every wooden door\nCandles burning on the cabin floor\nThey tell the stories of the beast within\nThe curse that waits beneath the skin"
+   ],
+   "B": "Wolf moon, rising high\nBlood red burning in the sky\nWolf moon, hear the call\nDarkness waiting for us all"
+  },
+  "song": "wolf moon"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "gothic rock male dark vocal guitar synthesizer",
+  "lyrics": {
+   "A": [
+    "Frozen forest under silver light\nShadows moving through the endless night\nHear the howling from the mountain peak\nThe hunger rising and the cold is bleak",
+    "The village bolting every wooden door\nCandles burning on the cabin floor\nThey tell the stories of the beast within\nThe curse that waits beneath the skin"
+   ],
+   "B": "Wolf moon, rising high\nBlood red burning in the sky\nWolf moon, hear the call\nDarkness waiting for us all"
+  },
+  "song": "wolf moon"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "metal heavy male aggressive vocal distorted guitar double bass drums",
+  "lyrics": {
+   "A": [
+    "Frozen forest under silver light\nShadows moving through the endless night\nHear the howling from the mountain peak\nThe hunger rising and the cold is bleak",
+    "The village bolting every wooden door\nCandles burning on the cabin floor\nThey tell the stories of the beast within\nThe curse that waits beneath the skin",
+    "When the morning breaks across the snow\nFootprints leading where the rivers flow\nNobody knows what the night has done\nThey only pray for the rising sun"
+   ],
+   "B": "Wolf moon, rising high\nBlood red burning in the sky\nWolf moon, hear the call\nDarkness waiting for us all"
+  },
+  "song": "wolf moon"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "gothic rock male dark vocal guitar synthesizer",
+  "lyrics": {
+   "A": [
+    "Frozen forest under silver light\nShadows moving through the endless night\nHear the howling from the mountain peak\nThe hunger rising and the cold is bleak",
+    "The village bolting every wooden door\nCandles burning on the cabin floor\nThey tell the stories of the beast within\nThe curse that waits beneath the skin"
+   ],
+   "B": "Wolf moon, rising high\nBlood red burning in the sky\nWolf moon, hear the call\nDarkness waiting for us all",
+   "C": "Run, run, through the trees\nHear it whisper on the freezing breeze\nThere's no shelter, there's no place\nFrom the moon's unholy face"
+  },
+  "song": "wolf moon"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "latin pop upbeat male vocal guitar percussion",
+  "lyrics": {
+   "A": [
+    "Yellow houses on a sunny street\nCobblestones warm beneath my feet\nA lemon tree by your garden gate\nWhere I would sit and I would wait",
+    "Your mother calling you in for lunch\nBread and olives and a bowl of punch\nYou'd sneak away with a lemon slice\nAnd say that summer was paradise"
+   ],
+   "B": "Lemon tree lane, take me there\nSummer sunshine in the air\nLemon tree lane, slow and bright\nEvery day was warm and light"
+  },
+  "song": "lemon tree lane"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "bossa nova soft female vocal nylon guitar",
+  "lyrics": {
+   "A": [
+    "Yellow houses on a sunny street\nCobblestones warm beneath my feet\nA lemon tree by your garden gate\nWhere I would sit and I would wait",
+    "Your mother calling you in for lunch\nBread and olives and a bowl of punch\nYou'd sneak away with a lemon slice\nAnd say that summer was paradise"
+   ],
+   "B": "Lemon tree lane, take me there\nSummer sunshine in the air\nLemon tree lane, slow and bright\nEvery day was warm and light"
+  },
+  "song": "lemon tree lane"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "latin pop upbeat male vocal guitar percussion",
+  "lyrics": {
+   "A": [
+    "Yellow houses on a sunny street\nCobblestones warm beneath my feet\nA lemon tree by your garden gate\nWhere I would sit and I would wait",
+    "Your mother calling you in for lunch\nBread and olives and a bowl of punch\nYou'd sneak away with a lemon slice\nAnd say that summer was paradise",
+    "Now I'm far in a colder town\nThe rain is grey and the sky is down\nBut when I taste something sour and sweet\nI'm back again on that sunny street"
+   ],
+   "B": "Lemon tree lane, take me there\nSummer sunshine in the air\nLemon tree lane, slow and bright\nEvery day was warm and light"
+  },
+  "song": "lemon tree lane"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "bossa nova soft female vocal nylon guitar",
+  "lyrics": {
+   "A": [
+    "Yellow houses on a sunny street\nCobblestones warm beneath my feet\nA lemon tree by your garden gate\nWhere I would sit and I would wait",
+    "Your mother calling you in for lunch\nBread and olives and a bowl of punch\nYou'd sneak away with a lemon slice\nAnd say that summer was paradise"
+   ],
+   "B": "Lemon tree lane, take me there\nSummer sunshine in the air\nLemon tree lane, slow and bright\nEvery day was warm and light",
+   "C": "Close my eyes and I can see\nYou beneath the lemon tree\nLaughing in the afternoon\nSinging some forgotten tune"
+  },
+  "song": "lemon tree lane"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "electronic dance energetic male vocal synthesizer bass",
+  "lyrics": {
+   "A": [
+    "Alarm is ringing at a quarter to six\nSame old coffee and the same old tricks\nSame old train and the same grey suit\nSame old faces on the same commute",
+    "Nine to five in a cubicle cell\nTyping numbers that I know too well\nLunch at noon and a meeting at three\nWondering whatever happened to me"
+   ],
+   "B": "Tick tock, round and round\nGears are turning, can't slow down\nTick tock, wind me tight\nEvery day the same old night"
+  },
+  "song": "clockwork"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "industrial pop female cold vocal synthesizer drum machine",
+  "lyrics": {
+   "A": [
+    "Alarm is ringing at a quarter to six\nSame old coffee and the same old tricks\nSame old train and the same grey suit\nSame old faces on the same commute",
+    "Nine to five in a cubicle cell\nTyping numbers that I know too well\nLunch at noon and a meeting at three\nWondering whatever happened to me"
+   ],
+   "B": "Tick tock, round and round\nGears are turning, can't slow down\nTick tock, wind me tight\nEvery day the same old night"
+  },
+  "song": "clockwork"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "electronic dance energetic male vocal synthesizer bass",
+  "lyrics": {
+   "A": [
+    "Alarm is ringing at a quarter to six\nSame old coffee and the same old tricks\nSame old train and the same grey suit\nSame old faces on the same commute",
+    "Nine to five in a cubicle cell\nTyping numbers that I know too well\nLunch at noon and a meeting at three\nWondering whatever happened to me",
+    "One fine morning I just took a walk\nFound a river and I sat on a rock\nWatched the water as it rushed on by\nAnd for the first time I could see the sky"
+   ],
+   "B": "Tick tock, round and round\nGears are turning, can't slow down\nTick tock, wind me tight\nEvery day the same old night"
+  },
+  "song": "clockwork"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "industrial pop female cold vocal synthesizer drum machine",
+  "lyrics": {
+   "A": [
+    "Alarm is ringing at a quarter to six\nSame old coffee and the same old tricks\nSame old train and the same grey suit\nSame old faces on the same commute",
+    "Nine to five in a cubicle cell\nTyping numbers that I know too well\nLunch at noon and a meeting at three\nWondering whatever happened to me"
+   ],
+   "B": "Tick tock, round and round\nGears are turning, can't slow down\nTick tock, wind me tight\nEvery day the same old night",
+   "C": "Break the spring and stop the hands\nNobody really understands\nTime is ours if we decide\nTo step outside, to step outside"
+  },
+  "song": "clockwork"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "jazz smooth male crooner vocal saxophone piano",
+  "lyrics": {
+   "A": [
+    "City lights on the river flow\nCandles burning soft and low\nYour hand in mine on the dance floor\nI couldn't ask for anything more",
+    "The band is playing an old slow tune\nSilver shining from a crescent moon\nYou lean in close and you start to hum\nI don't care if the morning comes"
+   ],
+   "B": "Velvet night, hold me near\nWhisper words I long to hear\nVelvet night, slow and deep\nThis is a moment I will keep"
+  },
+  "song": "velvet night"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "r&b slow female sultry vocal electric piano bass",
+  "lyrics": {
+   "A": [
+    "City lights on the river flow\nCandles burning soft and low\nYour hand in mine on the dance floor\nI couldn't ask for anything more",
+    "The band is playing an old slow tune\nSilver shining from a crescent moon\nYou lean in close and you start to hum\nI don't care if the morning comes"
+   ],
+   "B": "Velvet night, hold me near\nWhisper words I long to hear\nVelvet night, slow and deep\nThis is a moment I will keep"
+  },
+  "song": "velvet night"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "jazz smooth male crooner vocal saxophone piano",
+  "lyrics": {
+   "A": [
+    "City lights on the river flow\nCandles burning soft and low\nYour hand in mine on the dance floor\nI couldn't ask for anything more",
+    "The band is playing an old slow tune\nSilver shining from a crescent moon\nYou lean in close and you start to hum\nI don't care if the morning comes",
+    "Hours later and the chairs are stacked\nThe waiter's tired and the coats are packed\nWe walk out slowly to the empty street\nStill moving softly to the music's beat"
+   ],
+   "B": "Velvet night, hold me near\nWhisper words I long to hear\nVelvet night, slow and deep\nThis is a moment I will keep"
+  },
+  "song": "velvet night"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "r&b slow female sultry vocal electric piano bass",
+  "lyrics": {
+   "A": [
+    "City lights on the river flow\nCandles burning soft and low\nYour hand in mine on the dance floor\nI couldn't ask for anything more",
+    "The band is playing an old slow tune\nSilver shining from a crescent moon\nYou lean in close and you start to hum\nI don't care if the morning comes"
+   ],
+   "B": "Velvet night, hold me near\nWhisper words I long to hear\nVelvet night, slow and deep\nThis is a moment I will keep",
+   "C": "Let the clock run out of time\nLet the bells forget to chime\nOnly you and only me\nDancing like the tide and sea"
+  },
+  "song": "velvet night"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "blues rock male gritty vocal electric guitar harmonica",
+  "lyrics": {
+   "A": [
+    "Found it hanging in a pawnshop store\nPrice tag dusty by the cracked front door\nScratches running down the sunburst wood\nPlayed one chord and it sounded good",
+    "Somebody carved their name in the back\nA little heart and a lightning crack\nI wonder who held it long ago\nWhat kind of songs did that stranger know"
+   ],
+   "B": "Second hand guitar\nYou carried me so far\nSix old strings and a beat up case\nTaking me from place to place"
+  },
+  "song": "second hand guitar"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "country rock male vocal acoustic guitar drums",
+  "lyrics": {
+   "A": [
+    "Found it hanging in a pawnshop store\nPrice tag dusty by the cracked front door\nScratches running down the sunburst wood\nPlayed one chord and it sounded good",
+    "Somebody carved their name in the back\nA little heart and a lightning crack\nI wonder who held it long ago\nWhat kind of songs did that stranger know"
+   ],
+   "B": "Second hand guitar\nYou carried me so far\nSix old strings and a beat up case\nTaking me from place to place"
+  },
+  "song": "second hand guitar"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "blues rock male gritty vocal electric guitar harmonica",
+  "lyrics": {
+   "A": [
+    "Found it hanging in a pawnshop store\nPrice tag dusty by the cracked front door\nScratches running down the sunburst wood\nPlayed one chord and it sounded good",
+    "Somebody carved their name in the back\nA little heart and a lightning crack\nI wonder who held it long ago\nWhat kind of songs did that stranger know",
+    "Thirty years and it's still with me\nEvery bar from here to Tennessee\nWhen I'm gone I'll leave it on the wall\nFor the next one hearing music call"
+   ],
+   "B": "Second hand guitar\nYou carried me so far\nSix old strings and a beat up case\nTaking me from place to place"
+  },
+  "song": "second hand guitar"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "country rock male vocal acoustic guitar drums",
+  "lyrics": {
+   "A": [
+    "Found it hanging in a pawnshop store\nPrice tag dusty by the cracked front door\nScratches running down the sunburst wood\nPlayed one chord and it sounded good",
+    "Somebody carved their name in the back\nA little heart and a lightning crack\nI wonder who held it long ago\nWhat kind of songs did that stranger know"
+   ],
+   "B": "Second hand guitar\nYou carried me so far\nSix old strings and a beat up case\nTaking me from place to place",
+   "C": "Wood remembers every song\nEvery hand that played along\nPass it on and let it ring\nTeach another heart to sing"
+  },
+  "song": "second hand guitar"
+ },
+ {
+  "target_form": "ABA",
+  "genre": "soul warm male vocal organ bass drums",
+  "lyrics": {
+   "A": [
+    "Long road winding through the cotton fields\nOld car rattling on its tired wheels\nTen long years since I said goodbye\nNow the steeple's rising in the sky",
+    "Mama's waiting at the screen door frame\nCalling out my childhood name\nUncles laughing on the porch swing chair\nSmell of supper drifting through the air"
+   ],
+   "B": "I'm coming home, coming home\nNo more wandering alone\nI'm coming home, open the door\nI won't be leaving anymore"
+  },
+  "song": "homecoming"
+ },
+ {
+  "target_form": "ABAB",
+  "genre": "gospel soulful female powerful vocal choir organ piano",
+  "lyrics": {
+   "A": [
+    "Long road winding through the cotton fields\nOld car rattling on its tired wheels\nTen long years since I said goodbye\nNow the steeple's rising in the sky",
+    "Mama's waiting at the screen door frame\nCalling out my childhood name\nUncles laughing on the porch swing chair\nSmell of supper drifting through the air"
+   ],
+   "B": "I'm coming home, coming home\nNo more wandering alone\nI'm coming home, open the door\nI won't be leaving anymore"
+  },
+  "song": "homecoming"
+ },
+ {
+  "target_form": "AABA",
+  "genre": "soul warm male vocal organ bass drums",
+  "lyrics": {
+   "A": [
+    "Long road winding through the cotton fields\nOld car rattling on its tired wheels\nTen long years since I said goodbye\nNow the steeple's rising in the sky",
+    "Mama's waiting at the screen door frame\nCalling out my childhood name\nUncles laughing on the porch swing chair\nSmell of supper drifting through the air",
+    "Sunday morning and the choir sings\nRinging out like a thousand wings\nI take my place on the wooden pew\nFeels like a heart that's beating new"
+   ],
+   "B": "I'm coming home, coming home\nNo more wandering alone\nI'm coming home, open the door\nI won't be leaving anymore"
+  },
+  "song": "homecoming"
+ },
+ {
+  "target_form": "ABABCB",
+  "genre": "gospel soulful female powerful vocal choir organ piano",
+  "lyrics": {
+   "A": [
+    "Long road winding through the cotton fields\nOld car rattling on its tired wheels\nTen long years since I said goodbye\nNow the steeple's rising in the sky",
+    "Mama's waiting at the screen door frame\nCalling out my childhood name\nUncles laughing on the porch swing chair\nSmell of supper drifting through the air"
+   ],
+   "B": "I'm coming home, coming home\nNo more wandering alone\nI'm coming home, open the door\nI won't be leaving anymore",
+   "C": "Every road that I have run\nLed me back where I begun\nGrace was waiting all along\nLike the chorus of a song"
+  },
+  "song": "homecoming"
+ }
+]

@@ -15,8 +15,8 @@ score_corpus.py reads (with section starts, so no segmentation).
         --reward_config configs/rl_grpo.json --out_csv results/eval_base.csv
 
 Seeds are the same for every model, so each prompt/seed pair is compared
-like for like. Re-running resumes. --prompt_ids 1,5,9 limits a run to some
-prompts but keeps the full file's numbering, e.g. to add seeds 4-11 to the
+like for like. Re-running resumes. --prompt_ids 1,5,9 (or 0-8) limits a run to
+some prompts but keeps the full file's numbering, e.g. to add seeds 4-11 to the
 ABAB prompts of an existing run: --n_seeds 12 --prompt_ids 1,5,9.
 """
 
@@ -29,11 +29,36 @@ import time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 
+def parse_ids(text):
+    """'1,5,9' or '0-8' or '0-8,20' -> set of ints"""
+    out = set()
+    for part in text.split(","):
+        if "-" in part:
+            a, b = part.split("-")
+            out.update(range(int(a), int(b) + 1))
+        elif part.strip():
+            out.add(int(part))
+    return out
+
+
+def save_tokens(song, run_dir):
+    """stage-1 tokens + per-section spans, for offline training (train_offline.py)"""
+    import numpy as np
+    m = song.meta
+    np.savez_compressed(os.path.join(run_dir, "tokens.npz"),
+                        token_ids=np.asarray(song.token_ids, dtype=np.int64),
+                        spans=np.asarray(m["yue_spans"], dtype=np.int64),
+                        action_mask=np.asarray(m["yue_action_mask"], dtype=bool))
+    return os.path.join(run_dir, "tokens.npz")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompts", required=True)
     ap.add_argument("--out_dir", required=True)
     ap.add_argument("--n_seeds", type=int, default=4)
+    ap.add_argument("--seed_from", type=int, default=0,
+                    help="first seed (e.g. 4 with --n_seeds 12 = seeds 4-11 only)")
     ap.add_argument("--prompt_ids", default=None,
                     help="only these prompt indices, e.g. 1,5,9 (numbering of the full prompts "
                          "file, so new songs pair with earlier runs)")
@@ -43,7 +68,8 @@ def main():
     ap.add_argument("--stage2", default="m-a-p/YuE-s2-1B-general")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--max_new_tokens", type=int, default=3000)
-    ap.add_argument("--stage2_batch_size", type=int, default=16)
+    ap.add_argument("--stage2_batch_size", type=int, default=16,
+                    help="16 on a 48 GB card; 4 on a 24 GB card")
     args = ap.parse_args()
 
     from formadherence.integration import YuEGenerator
@@ -65,11 +91,11 @@ def main():
     cpath = os.path.join(args.out_dir, "corpus.json")
     corpus = json.load(open(cpath)) if os.path.exists(cpath) else []
     done = {(c["prompt_index"], c["seed"]) for c in corpus}
-    only = {int(x) for x in args.prompt_ids.split(",")} if args.prompt_ids else None
+    only = parse_ids(args.prompt_ids) if args.prompt_ids else None
     for pi, p in enumerate(prompts):
         if only is not None and pi not in only:
             continue
-        for seed in range(args.n_seeds):
+        for seed in range(args.seed_from, args.n_seeds):
             if (pi, seed) in done:
                 continue
             t = time.time()
@@ -85,6 +111,7 @@ def main():
                            "section_starts_s": m["section_starts_s"],
                            "segment_frames": m["segment_frames"],
                            "truncated_sections": m["truncated_sections"],
+                           "tokens": save_tokens(song, m["run_dir"]),
                            "forced_eoa": m["forced_eoa"]})
             with open(cpath, "w") as f:
                 json.dump(corpus, f, indent=1)

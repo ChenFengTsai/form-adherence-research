@@ -16,8 +16,13 @@ from math import comb
 import numpy as np
 
 
-def load(path):
-    return {(r["prompt_index"], r["seed"]): r for r in csv.DictReader(open(path))}
+def load(paths):
+    """one or more CSVs (e.g. shards generated on different GPUs)"""
+    out = {}
+    for path in paths:
+        for r in csv.DictReader(open(path)):
+            out[(r["prompt_index"], r["seed"])] = r
+    return out
 
 
 def sign_p(wins, n):
@@ -52,8 +57,8 @@ def wilcoxon_p(d):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", required=True)
-    ap.add_argument("--new", required=True)
+    ap.add_argument("--base", required=True, nargs="+", help="one or more CSVs")
+    ap.add_argument("--new", required=True, nargs="+", help="one or more CSVs")
     ap.add_argument("--metrics", default="reward,overall,reward_D,reward_S,reward_V")
     args = ap.parse_args()
     a, b = load(args.base), load(args.new)
