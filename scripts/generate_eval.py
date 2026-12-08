@@ -68,6 +68,10 @@ def main():
     ap.add_argument("--stage2", default="m-a-p/YuE-s2-1B-general")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--max_new_tokens", type=int, default=3000)
+    ap.add_argument("--allow_mixed_attn", action="store_true",
+                    help="allow adding songs made with a different attention implementation "
+                         "(sdpa vs flash-attn) to this corpus -- fine for a training pool, "
+                         "never for an evaluation")
     ap.add_argument("--stage2_batch_size", type=int, default=16,
                     help="16 on a 48 GB card; 4 on a 24 GB card")
     args = ap.parse_args()
@@ -91,6 +95,18 @@ def main():
     cpath = os.path.join(args.out_dir, "corpus.json")
     corpus = json.load(open(cpath)) if os.path.exists(cpath) else []
     done = {(c["prompt_index"], c["seed"]) for c in corpus}
+    # sdpa and flash-attn give slightly different numbers: one corpus, one implementation
+    attn = gen.attn_implementation
+    if attn == "flash_attention_2":
+        import importlib.util
+        if importlib.util.find_spec("flash_attn") is None:
+            attn = "sdpa"                                   # the generator will fall back
+    seen = {c.get("attn_implementation") for c in corpus} - {None}
+    if seen and seen != {attn} and not args.allow_mixed_attn:
+        sys.exit(f"{cpath} holds songs made with {sorted(seen)} but this node would use {attn}. "
+                 "Mixing them would bias any comparison. Use a node with the same setup, a new "
+                 "--out_dir, or --allow_mixed_attn (training pools only).")
+    print(f"[attn] {attn}")
     only = parse_ids(args.prompt_ids) if args.prompt_ids else None
     for pi, p in enumerate(prompts):
         if only is not None and pi not in only:
@@ -112,7 +128,8 @@ def main():
                            "segment_frames": m["segment_frames"],
                            "truncated_sections": m["truncated_sections"],
                            "tokens": save_tokens(song, m["run_dir"]),
-                           "forced_eoa": m["forced_eoa"]})
+                           "forced_eoa": m["forced_eoa"],
+                           "attn_implementation": gen.attn_implementation})
             with open(cpath, "w") as f:
                 json.dump(corpus, f, indent=1)
             print(f"[ok] prompt {pi} {p['target_form']:7} seed {seed}  "

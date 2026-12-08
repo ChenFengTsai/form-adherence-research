@@ -193,3 +193,17 @@ def test_fast_stage2_same_chunks_and_order_as_infer(T, bs):
     v, i = rng.integers(0, 1000, (1, T)), rng.integers(0, 1000, (1, T))
     fv, fi = g._stage2_both(v, i)
     assert np.array_equal(fv, g._stage2(v)) and np.array_equal(fi, g._stage2(i))
+
+
+def test_falls_back_to_sdpa_without_flash_attn(tmp_path, monkeypatch):
+    import importlib.util
+    inf = tmp_path / "YuE" / "inference"
+    inf.mkdir(parents=True)
+    (inf / "infer.py").write_text("")
+    real = importlib.util.find_spec
+    monkeypatch.setattr(importlib.util, "find_spec",
+                        lambda name, *a: None if name == "flash_attn" else real(name, *a))
+    g = YuEGenerator(str(tmp_path / "YuE"), "m-a-p/s1", "m-a-p/s2")
+    assert g.attn_implementation == "sdpa"
+    g2 = YuEGenerator(str(tmp_path / "YuE"), "m-a-p/s1", "m-a-p/s2", attn_implementation="eager")
+    assert g2.attn_implementation == "eager"

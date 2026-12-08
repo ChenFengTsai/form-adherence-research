@@ -153,7 +153,7 @@ def main():
                "segmentation_fallback": r.segmentation_fallback,
                "variation_method": r.variation_method, "boundaries_source": src,
                "prompt_index": c.get("prompt_index", ""), "seed": c.get("seed", ""),
-               "song": c.get("song", "")}
+               "song": c.get("song", ""), "attn": c.get("attn_implementation", "")}
         if args.n_wrong:
             # reuse the same cuts so only the requested pattern changes
             b = [s.start for s in r.segments[1:]]

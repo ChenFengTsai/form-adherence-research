@@ -64,6 +64,12 @@ def main():
     a, b = load(args.base), load(args.new)
     keys = sorted(set(a) & set(b))
     print(f"{len(keys)} paired songs ({len(a)} base, {len(b)} new)")
+    attn_a = {a[k].get("attn", "") for k in keys} - {""}
+    attn_b = {b[k].get("attn", "") for k in keys} - {""}
+    if attn_a and attn_b and attn_a != attn_b:
+        print(f"WARNING: base songs were made with {sorted(attn_a)} and new songs with "
+              f"{sorted(attn_b)}. sdpa and flash-attn differ slightly; regenerate one side "
+              "on the same setup before trusting this comparison.")
     groups = defaultdict(list)
     for k in keys:
         groups["all"].append(k)
