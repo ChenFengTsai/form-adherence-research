@@ -40,6 +40,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 import numpy as np
+import os
 
 
 class EmbeddingExtractor(ABC):
@@ -81,6 +82,9 @@ class ClapExtractor(EmbeddingExtractor):
                              "use window_s <= 10 for deterministic embeddings")
         self.torch = torch
         self.device = device
+        # self.model = ClapModel.from_pretrained(model_name, use_safetensors=True).to(device).eval()
+        # self.processor = ClapProcessor.from_pretrained(model_name)
+        model_name = os.environ.get("FA_CLAP_MODEL", model_name)   # local copy for offline nodes
         self.model = ClapModel.from_pretrained(model_name, use_safetensors=True).to(device).eval()
         self.processor = ClapProcessor.from_pretrained(model_name)
         self.window_s = window_s
