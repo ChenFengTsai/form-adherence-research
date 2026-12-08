@@ -47,6 +47,9 @@ conda activate fa
 export HF_HOME=/work/$USER/hf_cache
 export TORCH_HOME=/work/$USER/torch_cache     # EnCodec weights (scoring)
 export HF_HUB_OFFLINE=1                       # compute nodes may lack internet: prefetch on the login node
+CLAP_LOCAL=/work/$USER/models/clap-htsat-unfused
+[[ -d "$CLAP_LOCAL" ]] && export FA_CLAP_MODEL="$CLAP_LOCAL"
+export PYTHONUNBUFFERED=1
 cd /work/$USER/form-adherence-research
 mkdir -p logs results
 
