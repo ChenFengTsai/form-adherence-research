@@ -11,9 +11,20 @@
 # transformers or numpy, the script stops and says which (FORCE=1 overrides).
 #
 # Reproduces the setup that worked: Python 3.11, torch 2.4.0 + CUDA 12.1,
-# transformers 4.51.1, flash-attn 2.6.3 (prebuilt wheel), peft 0.15.2.
+# transformers 4.51.1, flash-attn 2.6.3 (prebuilt wheel), peft 0.15.2,
+# YuE pinned to the last commit with the original inference/ layout.
+#
+# On a cluster with modules (e.g. NCHC Nano4), load conda first:
+#   module load miniconda3/26.1.1 && bash install.sh
 
 set -euo pipefail
+
+# Upstream YuE was restructured on 2026-09-10 ("Release YuE2"): inference/,
+# infer.py and xcodec_mini_infer are gone at HEAD. This code needs the old
+# layout. 9f1394b (2025-06-04) is the last such commit; inference/infer.py is
+# unchanged there since 2025-02. Override with the exact hash of an existing
+# setup: git -C external/YuE rev-parse --short HEAD
+YUE_COMMIT="${YUE_COMMIT:-9f1394b}"
 
 ENV_NAME="${ENV_NAME:-fa}"
 PY_VERSION="${PY_VERSION:-3.11}"
@@ -85,6 +96,15 @@ if [[ "$INSTALL_YUE" == "1" ]]; then
         mkdir -p "$ROOT/external"
         git clone https://github.com/multimodal-art-projection/YuE.git "$YUE_DIR"
     fi
+    # pin (only when not already there, so a patched infer.py does not block a rerun)
+    if [[ "$(git -C "$YUE_DIR" rev-parse --short=7 HEAD)" != "${YUE_COMMIT:0:7}" ]]; then
+        git -C "$YUE_DIR" fetch -q origin 2>/dev/null || true
+        git -C "$YUE_DIR" checkout -q "$YUE_COMMIT" \
+            || die "could not check out YuE $YUE_COMMIT (local changes in external/YuE? see: git -C external/YuE status)"
+    fi
+    [[ -f "$YUE_DIR/inference/infer.py" ]] \
+        || die "external/YuE has no inference/infer.py at $(git -C "$YUE_DIR" rev-parse --short HEAD); set YUE_COMMIT to a commit with the original layout"
+    ok "YuE at $(git -C "$YUE_DIR" rev-parse --short HEAD)"
     if [[ -d "$YUE_DIR/inference/xcodec_mini_infer/final_ckpt" ]]; then ok "xcodec_mini_infer exists"; else
         (cd "$YUE_DIR/inference" && git clone https://huggingface.co/m-a-p/xcodec_mini_infer)
     fi
@@ -106,6 +126,10 @@ if [[ "$INSTALL_YUE" == "1" ]]; then
             echo "    infer.py is switched here; the in-process scripts switch by themselves."
             echo "    Songs from this node must not be compared with flash-attn songs."
             sed -i 's/"flash_attention_2"/"sdpa"/g' "$YUE_DIR/inference/infer.py"
+            grep -q 'find_spec("flash_attn")' formadherence/integration/yue_inprocess.py \
+                || die "flash-attn is missing and formadherence/integration/yue_inprocess.py has no sdpa
+       fallback: generate_eval.py / train_offline.py would fail to load YuE. Add the fallback
+       (find_spec(\"flash_attn\") check before self.attn_implementation = ...) and rerun."
         fi
     fi
 
@@ -145,21 +169,18 @@ Done. Activate with:  conda activate $ENV_NAME
 
 Next (needs data and a GPU, so not run here):
 
-  # 1. COPY the configs from your existing node -- do NOT recalibrate. A new
-  #    calibration can give a slightly different reward and break every
-  #    comparison so far. Copy the whole folder (eval_sfb.json, rl_grpo.json,
-  #    the prompt files), e.g.:
-  #      rsync -av OLD_NODE:~/CRL/form-adherence-research/configs/ configs/
-  #    and, if you compare against existing results, results/ and the eval
-  #    corpora too.
-  # 2. check the embeddings match the old node (same CLAP/EnCodec numbers);
-  #    needs the old embedding cache (shared storage, or copy it):
-  python scripts/check_embedding_drift.py --manifest \$M --cache_dir \$DATA/cache/embeddings --n 3
-  # 3. GPU smoke test: a 48 GB card with 30 GB+ free (24 GB card: add --stage2_batch_size 4)
-  nvidia-smi --query-gpu=index,name,memory.free --format=csv
-  CUDA_VISIBLE_DEVICES=1 python scripts/yue_rl_smoke.py --yue_repo external/YuE \\
-      --prompts configs/prompts_train_short.json --prompt_index 1 --max_new_tokens 500 --config configs/rl_grpo.json
-
-  Only on a brand-new project with no earlier results would you build configs
-  from scratch (make_prompt_set.py, calibrate.py --mode rl_reward).
+  # 1. configs: use the committed ones (eval_sfb.json, rl_grpo.json, prompt
+  #    files) -- do NOT recalibrate; a new calibration changes the reward and
+  #    breaks every comparison so far. Only a brand-new project with no
+  #    earlier results builds them (make_prompt_set.py, calibrate.py).
+  # 2. models: if GPU nodes have no internet, download once here
+  #    (with HF_HOME / TORCH_HOME set to large storage):
+  hf download m-a-p/YuE-s1-7B-anneal-en-cot
+  hf download m-a-p/YuE-s2-1B-general
+  hf download laion/clap-htsat-unfused
+  python -c "from encodec import EncodecModel; EncodecModel.encodec_model_24khz()"
+  # 3. GPU smoke test, one song:
+  #    workstation: CUDA_VISIBLE_DEVICES=<free gpu> python scripts/generate_eval.py \\
+  #        --prompts configs/prompts_train_v2.json --out_dir outputs/smoke --n_seeds 1 --prompt_ids 0
+  #    Slurm (Nano4): mkdir -p logs && sbatch --array=0 scripts/nano4_pool.sbatch
 EOF
