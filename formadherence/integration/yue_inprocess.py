@@ -176,6 +176,12 @@ class YuEGenerator(MusicGenerator):
         self.decode = decode
         self.lora = lora
         self.gradient_checkpointing = gradient_checkpointing
+        if attn_implementation == "flash_attention_2":
+            import importlib.util
+            if importlib.util.find_spec("flash_attn") is None:
+                print("[warn] flash-attn not installed; using sdpa (slower, slightly different "
+                      "numerics -- do not compare its songs with flash-attn songs)")
+                attn_implementation = "sdpa"
         self.attn_implementation = attn_implementation
         self.work_dir = os.path.abspath(work_dir)   # absolute: YuE code runs from its own folder
         self.keep_files = keep_files
