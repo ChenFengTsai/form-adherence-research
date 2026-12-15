@@ -31,3 +31,4 @@ venv/
 .idea/
 .DS_Store
 runs/
+scripts/*.sbatch
